@@ -1,0 +1,7 @@
+py -3.12 -m venv venv -- kreiranje virtual evnireonmenta
+
+venv\Scripts\activate -- za aktivaciju virtual evnireonmenta
+
+python manage.py runserver -- pokretanje servera
+
+http://127.0.0.1:8000/api/posts/ -- endpoint
