@@ -1,30 +1,14 @@
-import { useState, useEffect } from 'react'
-import './App.css'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import InboxPage from "./pages/InboxPage";
+import EmailDetailPage from "./pages/EmailDetailPage";
 
-function App() {
-  
-  const [mails, setMails] = useState([])
-
-  useEffect(() => {
-    const loadMails = async () => {
-    const res = await fetch("http://127.0.0.1:8000/api/posts/");
-      if (!res.ok) {
-        throw new Error("Server vratio grešku");
-      }
-    const data = await res.json();
-    console.log(data);
-    setMails(data);  
-
-
-  loadMails();
-
-  }, []);
+export default function App() {
   return (
-    <>
-        <h1>Inbox</h1>
-        <p>Testni tekst</p>
-    </>
-  )
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<InboxPage />} />
+        <Route path="/emails/:id" element={<EmailDetailPage />} />
+      </Routes>
+    </BrowserRouter>
+  );
 }
-
-export default App
