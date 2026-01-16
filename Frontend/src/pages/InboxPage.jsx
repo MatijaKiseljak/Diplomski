@@ -30,7 +30,7 @@ export function InboxPage() {
   }, []);
 return (
   <div>
-    <h1>Podaci dobavljeni sa backenda</h1>
+    <h1>Lista mailova</h1>
 
     {mails.map((mail) => (
       <Link
