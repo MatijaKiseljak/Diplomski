@@ -1,9 +1,12 @@
-from django.urls import path
-from .views import EmailDraftViewSet
+from django.urls import path, include
+from .views import EmailViewSet, EmailDraftViewSet
 from rest_framework import routers
 
 router = routers.SimpleRouter()
 
-router.register("posts", EmailDraftViewSet)
+router.register(r"emails", EmailViewSet, basename="email")
+router.register(r"posts", EmailDraftViewSet, basename="emaildraft")
 
-urlpatterns = router.urls
+urlpatterns = [
+    path("", include(router.urls)),
+]

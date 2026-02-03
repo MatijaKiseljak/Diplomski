@@ -17,7 +17,7 @@ class EmailPriority(models.TextChoices):
 
 class Email(models.Model):
     sender_email = models.EmailField()
-    recepient_email = models.EmailField()
+    recipient_email = models.EmailField()
     subject = models.CharField(max_length=100)
     body = models.TextField()
     received_at = models.DateTimeField(blank = True, null = True)                 # vanjski timestamp
