@@ -45,7 +45,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
-    'api',
+    'api.apps.ApiConfig', #umjesto api
     'corsheaders',
 ]
 
@@ -133,3 +133,14 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
+
+
+
+# AI classification engine:
+# - "rules"  -> lokalna rule-based klasifikacija (bez troškova)
+# - "openai" -> kasnije (kad dodaš OpenAI implementaciju)
+AI_CLASSIFIER_ENGINE = "rules"
+
+# Ako želiš kasnije HYBRID: prvo rules, pa OpenAI samo ako je rezultat slab
+AI_CLASSIFIER_HYBRID_FALLBACK = False   # za sad False da nema troška
+AI_CLASSIFIER_MIN_CONFIDENCE = 0.60     # prag ispod kojeg bi fallback radio

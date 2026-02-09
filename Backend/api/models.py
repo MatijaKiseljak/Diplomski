@@ -1,7 +1,36 @@
 from django.db import models
-
+from django.utils import timezone
 # Create your models here.
 
+class EmailAICategory(models.TextChoices):
+    UNCATEGORIZED = "uncategorized", "Nekategorizirano"
+
+    PRODUCT_AVAILABILITY = "product_availability", "Dostupnost artikla"
+    QUOTE_REQUEST = "quote_request", "Upit za ponudu / R1"
+    BULK_DISCOUNT = "bulk_discount", "Količinski popust"
+    PRODUCT_RECOMMENDATION = "product_recommendation", "Savjet / preporuka proizvoda"
+    TECHNICAL_PRODUCT_QUESTION = "technical_product_question", "Tehničko pitanje o proizvodu"
+    ORDER_PROBLEM = "order_problem", "Problem s narudžbom / webshopom"
+    ORDER_STATUS = "order_status", "Status narudžbe / dostava"
+    COMPLAINT = "complaint", "Reklamacija / neispravan proizvod"
+    RETURN_REQUEST = "return_request", "Povrat / odustanak"
+    INVOICE_DOCUMENTATION = "invoice_documentation", "Računi i dokumentacija"
+    GENERAL_INQUIRY = "general_inquiry", "Općeniti / nejasni upiti"
+    SPAM = "spam", "Spam / nebitni mailovi"
+    LEGAL_SENSITIVE = "legal_sensitive", "Pravni / osjetljivi slučajevi (GDPR, prijetnje)"
+
+
+class EmailAIRisk(models.TextChoices):
+    LOW = "low", "Nizak"
+    MEDIUM = "medium", "Srednji"
+    HIGH = "high", "Visok"
+    VERY_HIGH = "very_high", "Vrlo visok"
+
+
+class EmailAIAllowedResponse(models.TextChoices):
+    NONE = "none", "Bez odgovora"
+    DRAFT = "draft", "Samo nacrt"
+    FULL = "full", "Puni odgovor"
 
 class EmailStatus(models.TextChoices):
     NEW = 'new', 'Novo'
@@ -20,8 +49,10 @@ class Email(models.Model):
     recipient_email = models.EmailField()
     subject = models.CharField(max_length=100)
     body = models.TextField()
-    received_at = models.DateTimeField(blank = True, null = True)                 # vanjski timestamp
-    created_at = models.DateTimeField(auto_now_add=True) # interni timestamp
+
+    received_at = models.DateTimeField(blank=True, null=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
     status = models.CharField(
         max_length=20,
         choices=EmailStatus.choices,
@@ -33,9 +64,32 @@ class Email(models.Model):
         default=EmailPriority.NORMAL
     )
 
+    # -------------------------
+    # AI fields
+    # -------------------------
+    ai_category = models.CharField(
+        max_length=50,
+        choices=EmailAICategory.choices,
+        default=EmailAICategory.UNCATEGORIZED,
+    )
+    ai_confidence = models.FloatField(null=True, blank=True)  # 0..1
+    ai_summary = models.CharField(max_length=255, null=True, blank=True)
+
+    ai_risk = models.CharField(
+        max_length=20,
+        choices=EmailAIRisk.choices,
+        default=EmailAIRisk.LOW,
+    )
+    ai_allowed_response = models.CharField(
+        max_length=10,
+        choices=EmailAIAllowedResponse.choices,
+        default=EmailAIAllowedResponse.NONE,
+    )
+    ai_processed_at = models.DateTimeField(null=True, blank=True)
+
     def __str__(self):
         return self.subject
-
+    
 class EmailDraft(models.Model):
     email = models.OneToOneField ( # one-to-one relacija na mail
         Email,
