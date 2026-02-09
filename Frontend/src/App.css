@@ -328,3 +328,131 @@ a {
   text-transform: uppercase;
   letter-spacing: 0.02em;
 }
+
+
+/* =========================================================
+   6) EMAIL DETAIL PAGE (premium layout)
+   ========================================================= */
+
+.contentWrap {
+  max-width: 920px;  /* sprječava preširok sadržaj na velikim ekranima */
+}
+
+.detailHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.detailHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.detailTitle {
+  margin-top: 16px;
+  margin-bottom: 12px;
+}
+
+.errorText {
+  color: crimson;
+}
+
+/* Detail "card" */
+.detailCard {
+  background: #fff;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+/* Meta grid: label/value u 2 kolone */
+.metaGrid {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  row-gap: 10px;
+  column-gap: 12px;
+}
+
+.metaLabel {
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+.metaValue {
+  color: #111;
+}
+
+/* Sekcije Tekst/Odgovor */
+.mailSection {
+  margin-top: 16px;
+}
+
+.mailSectionTitle {
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+/* Box za body/response */
+.mailBox {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.02);
+  white-space: pre-wrap; /* zadržava nove linije */
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   7) BADGE VARIJANTE (STATUS + PRIORITY)
+   ========================================================= */
+
+/* Default badge već imaš; ovdje dodajemo samo varijante (boje).
+   Ne mijenjamo tvoju postojeću .badge bazu. */
+
+/* STATUS */
+.badge--status-new {
+  background: #eef6ff;
+  border-color: #cfe6ff;
+  color: #0b3a66;
+}
+
+.badge--status-progress {
+  background: #fff7e6;
+  border-color: #ffe1a3;
+  color: #6b3d00;
+}
+
+.badge--status-closed {
+  background: #f2f3f5;
+  border-color: #e1e3e6;
+  color: #333;
+}
+
+.badge--status-spam {
+  background: #ffecec;
+  border-color: #ffc9c9;
+  color: #7a0b0b;
+}
+
+/* PRIORITY */
+.badge--prio-high {
+  background: #ffecec;
+  border-color: #ffc9c9;
+  color: #7a0b0b;
+}
+
+.badge--prio-normal {
+  background: #eef6ff;
+  border-color: #cfe6ff;
+  color: #0b3a66;
+}
+
+.badge--prio-low {
+  background: #eef8f0;
+  border-color: #cfead8;
+  color: #1b5a2f;
+}
