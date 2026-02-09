@@ -1,42 +1,330 @@
+/* =========================================================
+   0) ROOT / VITE DEFAULT (prilagođeno za app layout)
+   ========================================================= */
+
+/* #root je glavni container u koji React rendera cijelu aplikaciju.
+   U Vite templateu #root često ima max-width i centriranje.
+   To nam smeta jer gradimo layout (sidebar + main) preko cijele širine. */
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
-  text-align: center;
+  width: 100%;          /* aplikacija zauzima punu širinu prozora */
+  max-width: none;      /* makni default ograničenje širine (npr. 1280px) */
+  margin: 0;            /* makni auto-centering */
+  padding: 0;           /* makni default padding */
+  text-align: left;     /* makni centriranje teksta */
 }
 
+/* Ovaj dio je iz Vite templatea (logo animacija).
+   Može ostati – ne smeta, ali realno ćeš ga kasnije obrisati kad ne budeš koristio logo. */
 .logo {
   height: 6em;
   padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
+  will-change: filter;          /* browseru kaže da se filter često mijenja */
+  transition: filter 300ms;     /* animacija hover efekta */
 }
 .logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
+  filter: drop-shadow(0 0 2em #646cffaa); /* “glow” efekt */
 }
 .logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+  filter: drop-shadow(0 0 2em #61dafbaa); /* drugi glow za react logo */
 }
 
+/* Keyframes za okretanje loga */
 @keyframes logo-spin {
   from {
-    transform: rotate(0deg);
+    transform: rotate(0deg);    /* početni položaj */
   }
   to {
-    transform: rotate(360deg);
+    transform: rotate(360deg);  /* puni krug */
   }
 }
 
+/* Prefer-reduced-motion: poštuj postavke korisnika.
+   Ako korisnik nema “reduced motion”, logo se može vrtiti. */
 @media (prefers-reduced-motion: no-preference) {
   a:nth-of-type(2) .logo {
     animation: logo-spin infinite 20s linear;
   }
 }
 
+/* Ostaci iz templatea (ne smeta). */
 .card {
   padding: 2em;
 }
-
 .read-the-docs {
   color: #888;
+}
+
+
+/* =========================================================
+   1) GLOBAL RESET / OSNOVE
+   ========================================================= */
+
+/* Osnovni “reset” da layout bude predvidljiv:
+   box-sizing: border-box znači da padding + border ulaze u width/height. */
+* {
+  box-sizing: border-box;
+}
+
+/* Visine za full-screen layout: omogućuju da grid/flex layout raste do dna. */
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* U Vite templateu body često bude flex + centriranje.
+   Mi to ne želimo, jer app ima sidebar + main, pa body mora biti normalan flow. */
+body {
+  margin: 0; /* makni default margin */
+  display: block; /* eksplicitno: nije flex */
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; /* moderan font */
+  color: #111; /* default boja teksta */
+  background: #fff; /* default pozadina (svijetla) */
+}
+
+/* Linkovi: da izgledaju kao dio UI-a, a ne default plavi linkovi. */
+a {
+  color: inherit;          /* ne plavi */
+  text-decoration: none;   /* bez underline */
+}
+
+
+/* =========================================================
+   2) APP LAYOUT (SIDEBAR + MAIN)
+   ========================================================= */
+
+/* AppShell je wrapper koji drži cijeli layout u 2 kolone:
+   lijevo sidebar, desno glavni sadržaj. */
+.appShell {
+  min-height: 100vh;                 /* puni ekran po visini */
+  display: grid;                     /* grid je najjednostavniji za 2 kolone */
+  grid-template-columns: 260px 1fr;  /* sidebar fiksno 260px, ostatak ide main */
+}
+
+/* Sidebar: lijevi stupac s navigacijom */
+.sidebar {
+  padding: 20px;                     /* unutarnji razmak */
+  border-right: 1px solid #e5e5e5;   /* vizualna linija između sidebar/main */
+  background: #fafafa;               /* blago siva pozadina */
+}
+
+/* Main content: desni stupac gdje renderaš stranice (Inbox, detail itd.) */
+.mainContent {
+  padding: 28px;                     /* “page padding” */
+  /* Bonus: ako želiš da kartice više “iskoče”, možeš kasnije staviti:
+     background: #f6f7f9;
+  */
+}
+
+
+/* =========================================================
+   3) SIDEBAR UI (naslov + nav stavke)
+   ========================================================= */
+
+/* Naslov sidebar-a “AI Mail Assistant” */
+.sidebarTitle {
+  font-weight: 700;
+  font-size: 16px;
+  margin-bottom: 14px; /* razmak do navigacije */
+}
+
+/* Navigacija: vertikalni stack */
+.sidebarNav {
+  display: flex;           /* flex olakšava vertikalni raspored */
+  flex-direction: column;  /* stavke jedna ispod druge */
+  gap: 8px;                /* razmak između stavki */
+}
+
+/* Svaka stavka u sidebaru izgleda kao “button/link” */
+.sidebarItem {
+  display: block;               /* cijeli red je klikabilan */
+  padding: 10px 12px;           /* unutarnji razmak */
+  border-radius: 10px;          /* zaobljeni rubovi */
+  border: 1px solid transparent;/* da hover ne “skače” kad se pojavi border */
+}
+
+/* Hover efekt: da korisnik vidi interakciju */
+.sidebarItem:hover {
+  background: #f4f4f4;
+  border-color: #e5e5e5;
+}
+
+/* Aktivna stavka (trenutna ruta/sekcija) */
+.sidebarItem.active {
+  background: #ededed;
+  border-color: #e0e0e0;
+}
+
+
+/* =========================================================
+   4) INBOX PAGE (header: title + tabs + search)
+   ========================================================= */
+
+/* Wrapper za Inbox stranicu (header + lista) */
+.inboxPage {
+  display: flex;          /* vertikalni stack */
+  flex-direction: column; /* elementi idu jedan ispod drugog */
+  gap: 16px;              /* razmak između headera i liste */
+}
+
+/* Header: lijevo (naslov+tabovi), desno (search+ikona) */
+.pageHeader {
+  display: flex;                   /* lijevo i desno u istom redu */
+  align-items: center;             /* vertikalno poravnanje */
+  justify-content: space-between;  /* razmakne lijevo i desno na krajeve */
+  gap: 16px;                       /* ako se suzi ekran, da ima prostora */
+}
+
+/* Lijevi dio: naslov iznad tabova */
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Glavni naslov “Inbox” */
+.pageTitle {
+  margin: 0;           /* makni default margin od h1 */
+  font-size: 32px;
+  font-weight: 700;
+}
+
+/* Container za tabove (Inbox/Closed) */
+.tabs {
+  display: inline-flex;       /* tabovi u istom redu */
+  gap: 8px;                   /* razmak između tabova */
+  padding: 6px;               /* padding oko tabova (kao “pill container”) */
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  background: #f7f7f7;
+}
+
+/* Pojedini tab button */
+.tab {
+  border: 0;
+  background: transparent;    /* ne želimo default button background */
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #555;
+  font-weight: 600;
+}
+
+/* Aktivni tab: izgleda kao odabrani pill */
+.tab.active {
+  background: #ffffff;
+  border: 1px solid #e6e6e6;
+  color: #111;
+}
+
+/* Desni dio: search input + filter button */
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Search input */
+.searchInput {
+  width: 360px;       /* “normalna” širina na desktopu */
+  max-width: 45vw;    /* da na manjim ekranima ne pukne */
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #e6e6e6;
+  outline: none;      /* makni default plavi outline */
+}
+
+/* Ikona button (filter) */
+.iconButton {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   5) INBOX LISTA MAILOVA (card rows + badgeovi)
+   ========================================================= */
+
+/* Lista mailova: vertikalni stack redova */
+.mailList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* razmak između svakog maila */
+}
+
+/* Link koji wrapa cijeli red: da ne izgleda kao “plavi link” */
+.mailRowLink {
+  display: block;        /* cijeli red klikabilan */
+  color: inherit;        /* bez promjene boje */
+  text-decoration: none; /* bez underline */
+}
+
+/* Jedan red maila: “card” */
+.mailRow {
+  display: flex;               /* lijevi info i desni badgeovi u jednom redu */
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 14px;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  background: #fff;
+}
+
+/* Hover feedback */
+.mailRow:hover {
+  background: #fafafa;
+  border-color: #dedede;
+}
+
+/* Lijevi dio reda (subject + meta) */
+.mailMain {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0; /* bitno ako kasnije radiš truncate */
+}
+
+/* Subject (naslov maila) */
+.mailSubject {
+  font-weight: 700;
+  color: #111;
+}
+
+/* Meta red (npr. Poslao: …) */
+.mailMeta {
+  font-size: 13px;
+  color: #666;
+}
+
+/* Sender naglašen malo jače */
+.mailSender {
+  color: #333;
+  font-weight: 600;
+}
+
+/* Desni dio (badgeovi) */
+.mailSide {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0; /* da badgeovi ne budu “zgurani” */
+}
+
+/* Badge za status/priority */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px; /* pill */
+  font-size: 12px;
+  font-weight: 700;
+  border: 1px solid #e6e6e6;
+  background: #f7f7f7;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
 }

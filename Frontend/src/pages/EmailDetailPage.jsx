@@ -12,7 +12,7 @@ function EmailDetailPage() {
     const loadMail = async () => {
     try {
 
-      const res = await fetch(`http://127.0.0.1:8000/api/posts/${id}/`); /*obavezno znak dolara*/
+      const res = await fetch(`http://127.0.0.1:8000/api/emails/${id}/`); /*obavezno znak dolara*/
       if (!res.ok) {
         throw new Error("Greška pri dohvaćanju maila");
       }
@@ -40,7 +40,7 @@ return (
     <p><strong>ID:</strong> {mail.id}</p>
     <p><strong>Naslov:</strong> {mail.title}</p>
     <p><strong>Pošiljatelj:</strong> {mail.sender_email}</p>
-    <p><strong>Tekst:</strong> {mail.content}</p>
+    <p><strong>Tekst:</strong> {mail.body}</p>
     <p><strong>Odgovor:</strong> {mail.response}</p>
     <div>
     <Link to="http://localhost:5173/">Lista mailova</Link>
