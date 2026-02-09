@@ -2,6 +2,10 @@ py -3.12 -m venv venv -- kreiranje virtual evnireonmenta
 
 venv\Scripts\activate -- za aktivaciju virtual evnireonmenta
 
-python manage.py runserver -- pokretanje servera
+python manage.py runserver -- pokretanje backend servera
 
-http://127.0.0.1:8000/api/posts/ -- endpoint
+npm run dev -- pokretanje frontend servera
+
+http://127.0.0.1:8000/api/posts/ -- backend endpoint
+
+http://localhost:5173 -- frontend endpoint

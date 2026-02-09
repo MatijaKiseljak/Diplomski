@@ -1,71 +1,200 @@
-// React hookovi za state i lifecycle
-import { useEffect, useState } from "react";
+// React hookovi
+import { useEffect, useMemo, useState } from "react";
 
-// Link za navigaciju na detalj maila
-import { Link } from "react-router-dom";
+// Router hookovi + Link
+import { Link, useLocation } from "react-router-dom";
 
-// CSS (ako ti treba za stilove)
+// CSS
 import "../App.css";
 
 /**
- * InboxPage – lista mailova + header (tabovi + search)
- * Export je DEFAULT -> znači da se import radi bez { } u App.jsx
+ * Mapiranje query parametara u backend status vrijednosti.
+ * Backend ti trenutno vraća: "new" i "in_progress".
+ * Ostalo je priprema za kasnije (closed/spam).
  */
+const STATUS_MAP = {
+  new: "new",
+  progress: "in_progress",
+  in_progress: "in_progress",
+  closed: "closed",
+  spam: "spam",
+};
+
+/**
+ * Folder query parametri (za kasnije).
+ * Trenutno ne postoji backend logika za drafts/sent, pa će lista biti prazna.
+ */
+const FOLDER_MAP = {
+  drafts: "drafts",
+  sent: "sent",
+};
+
 export default function InboxPage() {
-  // mails je stanje koje čuva listu mailova dohvaćenih s API-ja
+  // Svi mailovi dohvaćeni s backend-a
   const [mails, setMails] = useState([]);
 
+  // Loading flag da pokažemo "Učitavanje..."
+  const [loading, setLoading] = useState(true);
+
+  // ✅ Search state (tekst koji korisnik upisuje u search input)
+  const [searchTerm, setSearchTerm] = useState("");
+
+  // Trenutni URL (/emails?status=new ili /emails?folder=drafts)
+  const location = useLocation();
+
+  /**
+   * Čitamo query parametre iz URL-a.
+   * - status (new/in_progress/...)
+   * - folder (drafts/sent) -> ima prednost nad statusom
+   *
+   * useMemo: da ne parsiramo query string na svako renderiranje bez potrebe
+   */
+  const { statusParam, folderParam } = useMemo(() => {
+    const params = new URLSearchParams(location.search);
+
+    // Ako parametar ne postoji, vratimo prazan string (""), pa se dalje radi default logika
+    const statusRaw = (params.get("status") || "").toLowerCase();
+    const folderRaw = (params.get("folder") || "").toLowerCase();
+
+    return {
+      statusParam: statusRaw,
+      folderParam: folderRaw,
+    };
+  }, [location.search]);
+
+  // Normaliziramo vrijednosti preko mapa (ako je query param nepoznat -> null)
+  const statusForFilter = STATUS_MAP[statusParam] || null;
+  const folderForFilter = FOLDER_MAP[folderParam] || null;
+
+  /**
+   * Dohvat mailova (jednom na mount).
+   * Kasnije možeš filtrirati na backendu, ali za sada dohvatimo sve pa filtriramo u frontu.
+   */
   useEffect(() => {
-    // Funkcija koja dohvaća mailove s backenda
     const loadMails = async () => {
       try {
-        const res = await fetch("http://127.0.0.1:8000/api/emails/");
+        setLoading(true);
 
-        // Ako server vrati npr. 500 ili 404
+        const res = await fetch("http://127.0.0.1:8000/api/emails/");
         if (!res.ok) throw new Error("Server vratio grešku");
 
         const data = await res.json();
-        console.log("MAILS:", data);
-
-        // Spremi listu u state
         setMails(data);
       } catch (error) {
         console.error("Dogodila se greška:", error.message);
+      } finally {
+        setLoading(false);
       }
     };
 
     loadMails();
-  }, []); // [] znači: pokreni samo jednom (na mount)
+  }, []);
+
+  /**
+   * Filtriranje mailova = STATUS/FOLDER filter + SEARCH filter
+   *
+   * Redoslijed:
+   * 1) Ako je folder prisutan (drafts/sent) -> trenutno placeholder (nema backend logike)
+   * 2) Inače filtriramo po statusu (default = "new")
+   * 3) Na kraju filtriramo po searchTerm (subject ili sender_email)
+   */
+  const filteredMails = useMemo(() => {
+    // 1) Folder filter (još nema endpoint/logike) -> listu ostavljamo praznom
+    if (folderForFilter) return [];
+
+    // 2) Status filter: ako nema status parametra ili je nepoznat -> default "new"
+    const effectiveStatus = statusForFilter || "new";
+
+    // Prvo suzimo listu po statusu
+    const byStatus = mails.filter((m) => m.status === effectiveStatus);
+
+    // 3) Search filter:
+    // - trim: makne leading/trailing razmake
+    // - toLowerCase: case-insensitive pretraga
+    const q = searchTerm.trim().toLowerCase();
+
+    // Ako search nije upisan, vrati samo status-filterirane rezultate
+    if (!q) return byStatus;
+
+    // Inače filtriraj po subjectu ili sender_email
+    return byStatus.filter((m) => {
+      const subject = (m.subject || "").toLowerCase();
+      const sender = (m.sender_email || "").toLowerCase();
+
+      return subject.includes(q) || sender.includes(q);
+    });
+  }, [mails, statusForFilter, folderForFilter, searchTerm]);
+
+  /**
+   * UX label: korisno za poruke kad je lista prazna.
+   * (Da znaš koji filter je aktivan)
+   */
+  const activeLabel = useMemo(() => {
+    if (folderForFilter) return `folder=${folderForFilter}`;
+    return `status=${statusForFilter || "new"}`;
+  }, [folderForFilter, statusForFilter]);
 
   return (
     <div className="inboxPage">
-      {/* Header sekcija */}
+      {/* HEADER */}
       <div className="pageHeader">
         <div className="headerLeft">
           <h1 className="pageTitle">Inbox</h1>
-
-          {/* Tabovi su zasad UI-only */}
-          <div className="tabs">
-            <button className="tab active" type="button">Inbox</button>
-            <button className="tab" type="button">Closed</button>
-          </div>
         </div>
 
         <div className="headerRight">
-          <input className="searchInput" placeholder="Search..." />
-          <button className="iconButton" type="button" title="Filters">⛃</button>
+          {/* ✅ Search input je sad kontroliran (value + onChange) */}
+          <input
+            className="searchInput"
+            placeholder="Search subject or sender..."
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+          />
+
+          {/* Filter gumb si svjesno maknuo - super za MVP */}
+          {/* <button className="iconButton" type="button" title="Filters">⛃</button> */}
         </div>
       </div>
 
-      {/* Lista mailova */}
+      {/* LOADING / EMPTY STATES */}
+      {loading && (
+        <div style={{ padding: 16, color: "#666" }}>Učitavanje...</div>
+      )}
+
+      {/* Ako korisnik klikne Drafts/Sent u sidebaru, pokaži jasnu poruku */}
+      {!loading && folderForFilter && (
+        <div style={{ padding: 16, color: "#666" }}>
+          Folder <b>{folderForFilter}</b> još nema backend logiku/endpoint, zato je lista prazna.
+        </div>
+      )}
+
+      {/* Prazno stanje kad nema rezultata nakon status+search filtriranja */}
+      {!loading && !folderForFilter && filteredMails.length === 0 && (
+        <div style={{ padding: 16, color: "#666" }}>
+          Nema mailova za filter: <b>{activeLabel}</b>
+          {searchTerm.trim() ? (
+            <>
+              {" "}
+              i search: <b>{searchTerm}</b>
+            </>
+          ) : null}
+        </div>
+      )}
+
+      {/* LISTA MAILOVA */}
       <div className="mailList">
-        {mails.map((mail) => (
-          <Link key={mail.id} to={`/emails/${mail.id}`} className="mailRowLink">
+        {filteredMails.map((mail) => (
+          <Link
+            key={mail.id}
+            to={`/emails/${mail.id}`}
+            className="mailRowLink"
+          >
             <div className="mailRow">
               <div className="mailMain">
                 <div className="mailSubject">{mail.subject}</div>
                 <div className="mailMeta">
-                  Poslao: <span className="mailSender">{mail.sender_email}</span>
+                  Poslao:{" "}
+                  <span className="mailSender">{mail.sender_email}</span>
                 </div>
               </div>
 

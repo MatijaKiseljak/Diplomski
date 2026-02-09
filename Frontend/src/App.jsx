@@ -13,18 +13,28 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-
-        {/* default route: vodi na /emails */}
+        {/* (opcionalno) ako dođe na "/" preusmjeri na /emails */}
         <Route path="/" element={<Navigate to="/emails" replace />} />
 
-        {/* filter rute (isti page, različit status) */}
-        <Route path="/emails" element={<InboxPage />} />
-        <Route path="/emails/in-progress" element={<InboxPage />} />
-        <Route path="/emails/closed" element={<InboxPage />} />
+        {/* Inbox lista */}
+        <Route
+          path="/emails"
+          element={
+            <AppShell>
+              <InboxPage />
+            </AppShell>
+          }
+        />
 
-        {/* detalj maila */}
-        <Route path="/emails/:id" element={<EmailDetailPage />} />
-
+        {/* Detalj maila */}
+        <Route
+          path="/emails/:id"
+          element={
+            <AppShell>
+              <EmailDetailPage />
+            </AppShell>
+          }
+        />
       </Routes>
     </BrowserRouter>
   );
