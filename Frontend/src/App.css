@@ -232,6 +232,8 @@ a {
   border-radius: 12px;
   border: 1px solid #e6e6e6;
   outline: none;      /* makni default plavi outline */
+  height: 42px;       /* poravnaj visinu s button/select kontrolama */
+  background: #fff;
 }
 
 /* Ikona button (filter) */
@@ -242,6 +244,127 @@ a {
   border: 1px solid #e6e6e6;
   background: #fff;
   cursor: pointer;
+}
+
+
+/* =========================================================
+   4B) INBOX FILTERS (chip bar + advanced panel)
+   ========================================================= */
+
+/* Filter bar s chipovima iznad liste */
+.filterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  padding: 10px 12px;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  background: #fff;
+}
+
+/* Container za chipove */
+.filterChips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Chip kao mali button */
+.filterChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid #e6e6e6;
+  background: #f7f7f7;
+  cursor: pointer;
+}
+
+.filterChip:hover {
+  background: #f4f4f4;
+  border-color: #dedede;
+}
+
+.filterChipText {
+  font-size: 12px;
+  font-weight: 700;
+  color: #333;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.filterChipX {
+  font-size: 12px;
+  font-weight: 700;
+  color: #666;
+}
+
+/* Advanced filters panel (expand/collapse) */
+.filtersPanel {
+  padding: 12px;
+  border: 1px solid #e6e6e6;
+  border-radius: 12px;
+  background: #fafafa;
+}
+
+.filtersRow {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filterField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 220px;
+}
+
+.filterLabel {
+  font-size: 12px;
+  font-weight: 700;
+  color: #666;
+}
+
+/* Select i input u filter panelu */
+.filterSelect,
+.filterInput {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #e6e6e6;
+  outline: none;
+  background: #fff;
+}
+
+/* Sort select u headeru */
+.sortSelect {
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+}
+
+/* Gumbi u headeru (Filters, Clear) */
+.filtersToggleBtn,
+.clearFiltersBtn {
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+  cursor: pointer;
+}
+
+.filtersToggleBtn:hover,
+.clearFiltersBtn:hover {
+  background: #f7f7f7;
+  border-color: #dedede;
 }
 
 
@@ -455,4 +578,98 @@ a {
   background: #eef8f0;
   border-color: #cfead8;
   color: #1b5a2f;
+}
+
+/* =========================================================
+   7B) AI CATEGORY BADGES
+   ========================================================= */
+
+/* Default / fallback */
+.badge--ai-uncategorized {
+  background: #f2f3f5;
+  border-color: #e1e3e6;
+  color: #444;
+}
+
+/* PROIZVODI */
+.badge--ai-product_availability {
+  background: #eef6ff;
+  border-color: #cfe6ff;
+  color: #0b3a66;
+}
+
+.badge--ai-quote_request {
+  background: #e8f7ff;
+  border-color: #bfeaff;
+  color: #004f73;
+}
+
+.badge--ai-bulk_discount {
+  background: #eaf8f0;
+  border-color: #cfead8;
+  color: #1b5a2f;
+}
+
+.badge--ai-product_recommendation {
+  background: #f0ecff;
+  border-color: #d8ceff;
+  color: #3b2c7a;
+}
+
+.badge--ai-technical_product_question {
+  background: #fff7e6;
+  border-color: #ffe1a3;
+  color: #6b3d00;
+}
+
+/* NARUDŽBE */
+.badge--ai-order_problem {
+  background: #ffecec;
+  border-color: #ffc9c9;
+  color: #7a0b0b;
+}
+
+.badge--ai-order_status {
+  background: #eef8f0;
+  border-color: #cfead8;
+  color: #1b5a2f;
+}
+
+/* POST-PRODAJA */
+.badge--ai-complaint {
+  background: #ffecec;
+  border-color: #ffc9c9;
+  color: #7a0b0b;
+}
+
+.badge--ai-return_request {
+  background: #fff0f0;
+  border-color: #ffd6d6;
+  color: #8a1f1f;
+}
+
+/* ADMIN / OSTALO */
+.badge--ai-invoice_documentation {
+  background: #f5f5f5;
+  border-color: #e0e0e0;
+  color: #333;
+}
+
+.badge--ai-general_inquiry {
+  background: #f2f3f5;
+  border-color: #e1e3e6;
+  color: #444;
+}
+
+/* RIZIČNO */
+.badge--ai-spam {
+  background: #2f2f2f;
+  border-color: #1f1f1f;
+  color: #fff;
+}
+
+.badge--ai-legal_sensitive {
+  background: #3a3a3a;
+  border-color: #1f1f1f;
+  color: #fff;
 }

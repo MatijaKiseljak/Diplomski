@@ -3,9 +3,13 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework import status as drf_status
 from django.utils import timezone
+from rest_framework.views import APIView
+from django.conf import settings
+from openai import OpenAI
+from rest_framework import status
 
 from .models import Email, EmailDraft, EmailStatus
-from .serializers import EmailSerializer, EmailDraftSerializer
+from .serializers import EmailSerializer, EmailDraftSerializer, AnalyzeEmailSerializer
 from .services.ai_classifier_rules import classify_email_rules
 #from .services.ai_classifier import classify_email_hybrid as classify_email
 
@@ -118,3 +122,112 @@ class EmailDraftViewSet(ModelViewSet):
     queryset = EmailDraft.objects.all()
     serializer_class = EmailDraftSerializer
     http_method_names = ["get", "post", "patch"]
+
+
+class AnalyzeEmailView(APIView):
+    """
+    POST /api/ai/analyze-email/
+    Body: { "email_id": 16 }
+
+    Vraća i sprema:
+    - ai_summary
+    - ai_suggested_reply (ako postoji) ili response kao fallback
+    """
+
+    def post(self, request):
+        if not getattr(settings, "AI_ENABLED", False):
+            return Response(
+                {"detail": "AI je trenutno isključen (AI_ENABLED=false)."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        if not getattr(settings, "OPENAI_API_KEY", None):
+            return Response(
+                {"detail": "OPENAI_API_KEY nije postavljen."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        serializer = AnalyzeEmailSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+
+        email_id = serializer.validated_data["email_id"]
+
+        try:
+            mail = Email.objects.get(id=email_id)
+        except Email.DoesNotExist:
+            return Response(
+                {"detail": "Email nije pronađen."},
+                status=status.HTTP_404_NOT_FOUND,
+            )
+
+        allowed = (getattr(mail, "ai_allowed_response", "") or "").lower()
+        if allowed == "none":
+            return Response(
+                {"detail": "AI odgovor nije dopušten za ovaj mail."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+
+        client = OpenAI(api_key=settings.OPENAI_API_KEY)
+
+        system_text = (
+            "Ti si helpdesk agent IT/ecommerce firme. "
+            "Napiši kratak sažetak maila i profesionalan predloženi odgovor na hrvatskom. "
+            "Ne izmišljaj činjenice. Ako nedostaju ključni podaci, traži ih. "
+            "Vrati striktno u formatu:\n"
+            "SAZETAK: <jedna do tri rečenice>\n"
+            "ODGOVOR: <predloženi odgovor>\n"
+        )
+
+        user_text = (
+            f"Naslov: {mail.subject}\n"
+            f"Pošiljatelj: {mail.sender_email}\n"
+            f"Kategorija: {getattr(mail, 'ai_category', None)}\n\n"
+            f"Sadržaj:\n{mail.body}\n"
+        )
+
+        try:
+            resp = client.responses.create(
+                model="gpt-4o-mini",
+                input=[
+                    {"role": "system", "content": system_text},
+                    {"role": "user", "content": user_text},
+                ],
+            )
+        except Exception as e:
+            return Response(
+                {"detail": f"Greška pri pozivu OpenAI: {str(e)}"},
+                status=status.HTTP_502_BAD_GATEWAY,
+            )
+
+        output_text = getattr(resp, "output_text", "") or ""
+        text = output_text.strip()
+
+        summary = ""
+        reply = ""
+
+        if "SAZETAK:" in text and "ODGOVOR:" in text:
+            part1, part2 = text.split("ODGOVOR:", 1)
+            summary = part1.replace("SAZETAK:", "").strip()
+            reply = part2.strip()
+        else:
+            reply = text
+
+        # Spremi u model (ovisno o tome koja polja imaš)
+        if hasattr(mail, "ai_summary") and summary:
+            mail.ai_summary = summary
+
+        if hasattr(mail, "ai_suggested_reply"):
+            mail.ai_suggested_reply = reply
+        elif hasattr(mail, "response"):
+            mail.response = reply
+
+        mail.save()
+
+        return Response(
+            {
+                "ai_summary": getattr(mail, "ai_summary", summary) or "",
+                "ai_suggested_reply": getattr(mail, "ai_suggested_reply", reply) or "",
+                "response": getattr(mail, "response", None),
+            },
+            status=status.HTTP_200_OK,
+        )

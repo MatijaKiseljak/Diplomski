@@ -45,51 +45,80 @@ class EmailPriority(models.TextChoices):
     HIGH = 'high', 'High'
 
 class Email(models.Model):
+    # --- osnovni podaci ---
     sender_email = models.EmailField()
     recipient_email = models.EmailField()
     subject = models.CharField(max_length=100)
     body = models.TextField()
 
-    received_at = models.DateTimeField(blank=True, null=True)
+    received_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     status = models.CharField(
         max_length=20,
         choices=EmailStatus.choices,
-        default=EmailStatus.NEW
+        default=EmailStatus.NEW,
     )
+
     priority = models.CharField(
         max_length=20,
         choices=EmailPriority.choices,
-        default=EmailPriority.NORMAL
+        default=EmailPriority.NORMAL,
     )
 
-    # -------------------------
-    # AI fields
-    # -------------------------
+    # --- AI analiza ---
     ai_category = models.CharField(
         max_length=50,
         choices=EmailAICategory.choices,
         default=EmailAICategory.UNCATEGORIZED,
     )
-    ai_confidence = models.FloatField(null=True, blank=True)  # 0..1
-    ai_summary = models.CharField(max_length=255, null=True, blank=True)
+
+    ai_confidence = models.FloatField(
+        null=True,
+        blank=True,
+        help_text="Vrijednost 0..1",
+    )
+
+    ai_summary = models.CharField(
+        max_length=255,
+        null=True,
+        blank=True,
+    )
 
     ai_risk = models.CharField(
         max_length=20,
         choices=EmailAIRisk.choices,
         default=EmailAIRisk.LOW,
     )
+
     ai_allowed_response = models.CharField(
         max_length=10,
         choices=EmailAIAllowedResponse.choices,
         default=EmailAIAllowedResponse.NONE,
     )
-    ai_processed_at = models.DateTimeField(null=True, blank=True)
+
+    ai_processed_at = models.DateTimeField(
+        null=True,
+        blank=True,
+    )
+
+    # --- odgovori ---
+    # AI nacrt koji user uređuje
+    draft_reply = models.TextField(
+        null=True,
+        blank=True,
+    )
+
+    # finalni odgovor (simulacija slanja)
+    response = models.TextField(
+        null=True,
+        blank=True,
+    )
 
     def __str__(self):
-        return self.subject
-    
+        return f"[{self.id}] {self.subject}"
+
+
 class EmailDraft(models.Model):
     email = models.OneToOneField ( # one-to-one relacija na mail
         Email,
