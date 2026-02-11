@@ -9,20 +9,27 @@ import "../App.css";
 
 /**
  * Mapiranje query parametara u backend status vrijednosti.
- * Backend trenutno vraća: "new" i "in_progress".
- * Ostalo je priprema za kasnije (closed/spam).
+ * Backend statusi (po tvom modelu/enumu): "new", "in_progress", "done", "spam"
+ *
+ * Napomena: ranije si imao "closed". Sad mapiramo "closed" -> "done" da ti
+ * stari linkovi i query parametri ne puknu.
  */
 const STATUS_MAP = {
   new: "new",
   progress: "in_progress",
   in_progress: "in_progress",
-  closed: "closed",
+
+  // kompatibilnost: "closed" tretiramo kao backend "done"
+  closed: "done",
+  done: "done",
+
   spam: "spam",
 };
 
 /**
- * Folder query parametri (za kasnije).
- * Trenutno ne postoji backend logika za drafts/sent, pa će lista biti prazna.
+ * Folder query parametri.
+ * - drafts: koristimo backend filter has_draft=1
+ * - sent: još nema backend logike (npr. has_response=1), pa ostaje placeholder
  */
 const FOLDER_MAP = {
   drafts: "drafts",
@@ -33,8 +40,6 @@ const FOLDER_MAP = {
  * AI kategorije (1:1 s backend TextChoices).
  * Ključevi su vrijednosti iz URL-a (?ai=order_status),
  * vrijednosti su one koje backend vraća u mail.ai_category.
- *
- * null znači "bez AI filtera" (sve kategorije).
  */
 const AI_CATEGORY_MAP = {
   all: null,
@@ -60,10 +65,6 @@ const AI_CATEGORY_MAP = {
   legal_sensitive: "legal_sensitive",
 };
 
-/**
- * Opcije za dropdown AI kategorije (UI).
- * value ide u URL parametar "ai".
- */
 const AI_CATEGORY_OPTIONS = [
   { value: "all", label: "Sve kategorije" },
 
@@ -88,9 +89,6 @@ const AI_CATEGORY_OPTIONS = [
   { value: "legal_sensitive", label: "Pravni / osjetljivi slučajevi" },
 ];
 
-/**
- * HR labeli za prikaz AI kategorije u badgeu.
- */
 const AI_CATEGORY_LABELS = {
   uncategorized: "Nekategorizirano",
 
@@ -126,7 +124,6 @@ const PRIORITY_OPTIONS = [
 
 /**
  * Sort opcije (URL param: sort).
- * Ovdje definiramo vrijednosti koje će i backend kasnije moći preuzeti.
  */
 const SORT_OPTIONS = [
   { value: "received_desc", label: "Najnovije prvo" },
@@ -135,17 +132,10 @@ const SORT_OPTIONS = [
   { value: "confidence_desc", label: "AI confidence: visok -> nizak" },
 ];
 
-/**
- * Helper: čitanje query parametara iz location.search.
- */
 function getParams(search) {
   return new URLSearchParams(search);
 }
 
-/**
- * Helper: postavljanje ili brisanje query parametra (null/""/all -> delete).
- * Vrati novi search string.
- */
 function setOrDeleteParam(params, key, value) {
   const v = (value ?? "").toString().trim();
 
@@ -158,19 +148,11 @@ function setOrDeleteParam(params, key, value) {
   return params.toString();
 }
 
-/**
- * Helper: brisanje više parametara odjednom.
- */
 function deleteParams(params, keys) {
   keys.forEach((k) => params.delete(k));
   return params.toString();
 }
 
-/**
- * Helper: sigurni parse float za min_conf.
- * Dozvoljavamo raspon 0-1. Vrijednosti izvan raspona clampamo.
- * Ako je prazno ili nevaljano -> null (filter se ne primjenjuje).
- */
 function parseMinConf(value) {
   const n = Number(value);
   if (Number.isNaN(n)) return null;
@@ -181,7 +163,6 @@ function parseMinConf(value) {
 
 /**
  * Filter chip bar.
- * Prikazuje aktivne filtere i omogućuje uklanjanje.
  */
 function FilterBar({ chips, onRemoveChip, onClearAll, disabled }) {
   if (!chips.length) return null;
@@ -217,10 +198,7 @@ function FilterBar({ chips, onRemoveChip, onClearAll, disabled }) {
 }
 
 export default function InboxPage() {
-  // Svi mailovi dohvaćeni s backend-a
   const [mails, setMails] = useState([]);
-
-  // Loading flag za UX
   const [loading, setLoading] = useState(true);
 
   // Search input state (kontroliran, ali sinkan s URL parametrom q)
@@ -235,13 +213,6 @@ export default function InboxPage() {
 
   /**
    * Čitanje query parametara iz URL-a.
-   * - status: new / in_progress / ...
-   * - folder: drafts / sent (ima prednost nad statusom)
-   * - q: search
-   * - sort: sortiranje
-   * - ai: AI kategorija
-   * - priority: prioritet
-   * - min_conf: minimalni AI confidence (0-1)
    */
   const query = useMemo(() => {
     const params = getParams(location.search);
@@ -286,11 +257,7 @@ export default function InboxPage() {
 
   const minConfForFilter = query.minConfParam;
 
-  /**
-   * Ako smo na folder view-u (drafts/sent), disableamo filter kontrolе,
-   * i zatvaramo advanced filters panel (da UX bude čist).
-   */
-  const filtersDisabled = !!folderForFilter;
+  const filtersDisabled = false;
 
   useEffect(() => {
     if (filtersDisabled) {
@@ -307,14 +274,41 @@ export default function InboxPage() {
 
   /**
    * Dohvat mailova s backend-a.
-   * Za Phase 1 dohvaćamo sve i filtriramo u frontendu.
+   *
+   * - Normal view (status tabovi): dohvatimo samo taj status (npr. ?status=new)
+   * - Draftovi folder: dohvatimo samo mailove s draftom (?has_draft=1)
+   *
+   * Napomena: Napredne filtere (ai/priority/min_conf/q/sort) i dalje radimo u frontendu,
+   * ali baza liste dolazi s backend-a (manji payload + Draftovi rade kako treba).
    */
   useEffect(() => {
     const loadMails = async () => {
       try {
         setLoading(true);
 
-        const res = await fetch("http://127.0.0.1:8000/api/emails/");
+        const baseUrl = "http://127.0.0.1:8000/api/emails/";
+        const params = new URLSearchParams();
+
+        // Folder logika
+        if (folderForFilter === "drafts") {
+          // Draftovi: backend filter
+          params.set("has_draft", "1");
+        } else if (folderForFilter === "sent") {
+          // Sent: backend filter (mailovi koji imaju response)
+          params.set("has_response", "1");
+        } else if (!folderForFilter) {
+          // Status tabovi: ako nema status parametra, default je "new"
+          const effectiveStatus = statusForFilter || "new";
+          params.set("status", effectiveStatus);
+        } else {
+          // neki drugi folder koji ne podržavamo
+          setMails([]);
+          return;
+        }
+
+        const url = `${baseUrl}?${params.toString()}`;
+
+        const res = await fetch(url);
         if (!res.ok) throw new Error("Server vratio grešku");
 
         const data = await res.json();
@@ -327,7 +321,7 @@ export default function InboxPage() {
     };
 
     loadMails();
-  }, []);
+  }, [folderForFilter, statusForFilter]);
 
   /**
    * Akcije za upis u URL (jedno mjesto, konzistentno).
@@ -347,7 +341,7 @@ export default function InboxPage() {
   const clearAllFilters = () => {
     const params = getParams(location.search);
 
-    // Ne diramo folder/status jer su "navigacija" (sidebar),
+    // Ne diramo folder/status jer su "navigacija",
     // brišemo samo filtere koji su dio filter sustava.
     const nextSearch = deleteParams(params, [
       "q",
@@ -361,17 +355,15 @@ export default function InboxPage() {
 
   /**
    * Dinamički naslov stranice.
-   * Na folder view-u prikazujemo "Drafts" / "Sent".
-   * Inače, naslov ovisi o statusu (new / in_progress / ...).
    */
   const pageTitle = useMemo(() => {
-    if (folderForFilter === "drafts") return "Drafts";
-    if (folderForFilter === "sent") return "Sent";
+    if (folderForFilter === "drafts") return "Draftovi";
+    if (folderForFilter === "sent") return "Poslano";
 
     const s = statusForFilter || "new";
     if (s === "new") return "Inbox";
-    if (s === "in_progress") return "In progress";
-    if (s === "closed") return "Closed";
+    if (s === "in_progress") return "U obradi";
+    if (s === "done") return "Zatvoreno";
     if (s === "spam") return "Spam";
 
     return "Inbox";
@@ -379,31 +371,27 @@ export default function InboxPage() {
 
   /**
    * Glavna logika filtriranja mailova.
+   * Napomena: status/folder već su suženi preko backenda (fetch),
+   * ovdje radimo samo napredne filtre + sort.
    */
   const filteredMails = useMemo(() => {
-    // 1) Folder filter
-    if (folderForFilter) return [];
+    let result = mails;
 
-    // 2) Status filter
-    const effectiveStatus = statusForFilter || "new";
-    let result = mails.filter((m) => m.status === effectiveStatus);
-
-    // 3) AI kategorija
-    // Ako backend ne pošalje ai_category, tretiramo kao "uncategorized"
+    // AI kategorija
     if (aiCategoryForFilter) {
       result = result.filter(
         (m) => (m.ai_category || "uncategorized") === aiCategoryForFilter
       );
     }
 
-    // 4) Priority
+    // Priority
     if (priorityForFilter) {
       result = result.filter(
         (m) => (m.priority || "").toLowerCase() === priorityForFilter
       );
     }
 
-    // 5) Min confidence
+    // Min confidence
     if (minConfForFilter !== null) {
       result = result.filter((m) => {
         const c = Number(m.ai_confidence);
@@ -412,7 +400,7 @@ export default function InboxPage() {
       });
     }
 
-    // 6) Search
+    // Search
     const q = (query.qParam || "").trim().toLowerCase();
     if (q) {
       result = result.filter((m) => {
@@ -422,7 +410,7 @@ export default function InboxPage() {
       });
     }
 
-    // 7) Sort
+    // Sort
     const sorted = [...result];
 
     if (sortForFilter === "received_desc" || sortForFilter === "received_asc") {
@@ -455,8 +443,6 @@ export default function InboxPage() {
     return sorted;
   }, [
     mails,
-    folderForFilter,
-    statusForFilter,
     aiCategoryForFilter,
     priorityForFilter,
     minConfForFilter,
@@ -466,8 +452,6 @@ export default function InboxPage() {
 
   /**
    * Chips koji se prikazuju iznad liste.
-   * Ovdje prikazujemo samo filtere (ne status/folder).
-   * Na folder view-u chips su i dalje vidljivi, ali su disabled.
    */
   const activeChips = useMemo(() => {
     const chips = [];
@@ -630,7 +614,6 @@ export default function InboxPage() {
                     return;
                   }
 
-                  // Nevaljano ili 0 -> makni filter
                   const parsed = parseMinConf(raw);
                   if (parsed === null) {
                     updateQueryParam("min_conf", "all");
@@ -646,19 +629,11 @@ export default function InboxPage() {
       )}
 
       {/* LOADING */}
-      {loading && (
-        <div style={{ padding: 16, color: "#666" }}>Učitavanje...</div>
-      )}
+      {loading && <div style={{ padding: 16, color: "#666" }}>Učitavanje...</div>}
 
-      {/* FOLDER PLACEHOLDER */}
-      {!loading && folderForFilter && (
-        <div style={{ padding: 16, color: "#666" }}>
-          Folder <b>{folderForFilter}</b> još nema backend logiku/endpoint.
-        </div>
-      )}
 
       {/* EMPTY STATE */}
-      {!loading && !folderForFilter && filteredMails.length === 0 && (
+      {!loading && folderForFilter !== "sent" && filteredMails.length === 0 && (
         <div style={{ padding: 16, color: "#666" }}>
           Nema mailova za: <b>{activeLabel}</b>
         </div>
@@ -683,11 +658,8 @@ export default function InboxPage() {
                 <div className="mailSide">
                   <span className="badge">{mail.status}</span>
                   <span className="badge">{mail.priority}</span>
-
-                  {/* AI kategorija: HR label + CSS varijanta po kategoriji */}
                   <span className={`badge badge--ai-${aiKey}`}>{aiLabel}</span>
 
-                  {/* AI confidence prikazujemo samo ako polje postoji u payloadu */}
                   {"ai_confidence" in mail ? (
                     <span className="badge">
                       {Number.isFinite(Number(mail.ai_confidence))

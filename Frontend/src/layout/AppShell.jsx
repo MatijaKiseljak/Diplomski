@@ -5,7 +5,7 @@ import { Link, useLocation, Outlet } from "react-router-dom";
 
 /**
  * AppShell = layout wrapper.
- * Lijevo: sidebar (filteri/folderi)
+ * Lijevo: sidebar (folderi/statusi)
  * Desno: <Outlet /> (trenutna stranica / ruta)
  */
 export default function AppShell() {
@@ -17,14 +17,16 @@ export default function AppShell() {
   const location = useLocation();
 
   /**
-   * Čitanje query stringa
+   * Parsiranje query stringa (npr. status, folder, ai...)
    */
   const params = new URLSearchParams(location.search);
 
   /**
    * Iz query stringa čitamo parametre koje koristimo u sidebaru.
-   * - status: new | in_progress | closed | spam
+   * - status: new | in_progress | done | spam
    * - folder: drafts | sent
+   *
+   * Napomena: backend status za "zatvoreno" je DONE (ne "closed").
    */
   const status = (params.get("status") || "").toLowerCase();
   const folder = (params.get("folder") || "").toLowerCase();
@@ -35,14 +37,14 @@ export default function AppShell() {
   const itemClass = (isActive) => `sidebarItem${isActive ? " active" : ""}`;
 
   /**
-   * Sidebar aktivan samo kad smo na listi "/emails".
+   * Sidebar "active" logika vrijedi samo kad smo na listi "/emails".
    * Ako si na "/emails/16", ne želimo da sidebar stavke budu aktivne
    * (osim ako kasnije ne odlučiš drugačije).
    */
   const onEmailList = location.pathname === "/emails";
 
   /**
-   * Default Inbox active ponašanje:
+   * Default Inbox ponašanje:
    * Ako smo na "/emails" i nema ni status ni folder u URL-u,
    * tretiramo kao Inbox (New).
    */
@@ -56,7 +58,10 @@ export default function AppShell() {
     onEmailList && !folder && (status === "new" || isDefaultInbox);
 
   const inProgressActive = onEmailList && !folder && status === "in_progress";
-  const closedActive = onEmailList && !folder && status === "closed";
+
+  // Zatvoreno = DONE (backend)
+  const doneActive = onEmailList && !folder && status === "done";
+
   const spamActive = onEmailList && !folder && status === "spam";
 
   const draftsActive = onEmailList && folder === "drafts";
@@ -82,25 +87,22 @@ export default function AppShell() {
             In progress
           </Link>
 
-          {/* Closed (priprema) */}
-          <Link to="/emails?status=closed" className={itemClass(closedActive)}>
+          {/* Closed = status=done (backend) */}
+          <Link to="/emails?status=done" className={itemClass(doneActive)}>
             Closed
           </Link>
 
-          {/* Spam (priprema) */}
+          {/* Spam = status=spam */}
           <Link to="/emails?status=spam" className={itemClass(spamActive)}>
             Spam
           </Link>
 
-          {/* Drafts (folder) - priprema */}
-          <Link
-            to="/emails?folder=drafts"
-            className={itemClass(draftsActive)}
-          >
+          {/* Drafts (folder) -> InboxPage fetcha /emails?has_draft=1 */}
+          <Link to="/emails?folder=drafts" className={itemClass(draftsActive)}>
             Drafts
           </Link>
 
-          {/* Sent (folder) - priprema */}
+          {/* Sent (folder) - još nema backend endpoint/filter (za kasnije) */}
           <Link to="/emails?folder=sent" className={itemClass(sentActive)}>
             Sent
           </Link>

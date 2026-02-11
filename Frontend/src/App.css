@@ -157,7 +157,38 @@ a {
 
 
 /* =========================================================
-   4) INBOX PAGE (header: title + tabs + search)
+   4) SHARED BUTTONS (BITNO: rješava "crne gumbe" nakon pulla)
+   ========================================================= */
+
+/* U nekim Vite templateima postoji globalni stil:
+   button { background: #1a1a1a; color: #fff; }
+   Ako koristiš className="btn" (Nazad, Generate AI, Spremi draft...),
+   a .btn nije definiran -> gumbi izgledaju crno.
+   Ova klasa osigurava konzistentan izgled. */
+.btn {
+  height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+  color: #111;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: #f7f7f7;
+  border-color: #dedede;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   5) INBOX PAGE (header: title + search + sort + buttons)
    ========================================================= */
 
 /* Wrapper za Inbox stranicu (header + lista) */
@@ -167,7 +198,7 @@ a {
   gap: 16px;              /* razmak između headera i liste */
 }
 
-/* Header: lijevo (naslov+tabovi), desno (search+ikona) */
+/* Header: lijevo (naslov), desno (search+sort+gumbi) */
 .pageHeader {
   display: flex;                   /* lijevo i desno u istom redu */
   align-items: center;             /* vertikalno poravnanje */
@@ -175,7 +206,7 @@ a {
   gap: 16px;                       /* ako se suzi ekran, da ima prostora */
 }
 
-/* Lijevi dio: naslov iznad tabova */
+/* Lijevi dio: naslov */
 .headerLeft {
   display: flex;
   flex-direction: column;
@@ -189,35 +220,7 @@ a {
   font-weight: 700;
 }
 
-/* Container za tabove (Inbox/Closed) */
-.tabs {
-  display: inline-flex;       /* tabovi u istom redu */
-  gap: 8px;                   /* razmak između tabova */
-  padding: 6px;               /* padding oko tabova (kao “pill container”) */
-  border: 1px solid #e6e6e6;
-  border-radius: 12px;
-  background: #f7f7f7;
-}
-
-/* Pojedini tab button */
-.tab {
-  border: 0;
-  background: transparent;    /* ne želimo default button background */
-  padding: 8px 12px;
-  border-radius: 10px;
-  cursor: pointer;
-  color: #555;
-  font-weight: 600;
-}
-
-/* Aktivni tab: izgleda kao odabrani pill */
-.tab.active {
-  background: #ffffff;
-  border: 1px solid #e6e6e6;
-  color: #111;
-}
-
-/* Desni dio: search input + filter button */
+/* Desni dio: search input + sort + filter/clear */
 .headerRight {
   display: flex;
   align-items: center;
@@ -236,19 +239,39 @@ a {
   background: #fff;
 }
 
-/* Ikona button (filter) */
-.iconButton {
-  width: 42px;
+/* Sort select u headeru */
+.sortSelect {
   height: 42px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+}
+
+/* Gumbi u headeru (Filters, Clear) */
+.filtersToggleBtn,
+.clearFiltersBtn {
+  height: 42px;
+  padding: 0 12px;
   border-radius: 12px;
   border: 1px solid #e6e6e6;
   background: #fff;
   cursor: pointer;
+  font-weight: 600;
 }
+
+.filtersToggleBtn:hover,
+.clearFiltersBtn:hover {
+  background: #f7f7f7;
+  border-color: #dedede;
+}
+
+/* Ako želiš, možeš i ove gumbe prebaciti na .btn u Reactu
+   pa onda obrisati ovaj block. */
 
 
 /* =========================================================
-   4B) INBOX FILTERS (chip bar + advanced panel)
+   5B) INBOX FILTERS (chip bar + advanced panel)
    ========================================================= */
 
 /* Filter bar s chipovima iznad liste */
@@ -341,35 +364,9 @@ a {
   background: #fff;
 }
 
-/* Sort select u headeru */
-.sortSelect {
-  height: 42px;
-  padding: 0 12px;
-  border-radius: 12px;
-  border: 1px solid #e6e6e6;
-  background: #fff;
-}
-
-/* Gumbi u headeru (Filters, Clear) */
-.filtersToggleBtn,
-.clearFiltersBtn {
-  height: 42px;
-  padding: 0 12px;
-  border-radius: 12px;
-  border: 1px solid #e6e6e6;
-  background: #fff;
-  cursor: pointer;
-}
-
-.filtersToggleBtn:hover,
-.clearFiltersBtn:hover {
-  background: #f7f7f7;
-  border-color: #dedede;
-}
-
 
 /* =========================================================
-   5) INBOX LISTA MAILOVA (card rows + badgeovi)
+   6) INBOX LISTA MAILOVA (card rows + badgeovi)
    ========================================================= */
 
 /* Lista mailova: vertikalni stack redova */
@@ -454,7 +451,7 @@ a {
 
 
 /* =========================================================
-   6) EMAIL DETAIL PAGE (premium layout)
+   7) EMAIL DETAIL PAGE (premium layout)
    ========================================================= */
 
 .contentWrap {
@@ -530,11 +527,8 @@ a {
 
 
 /* =========================================================
-   7) BADGE VARIJANTE (STATUS + PRIORITY)
+   8) BADGE VARIJANTE (STATUS + PRIORITY)
    ========================================================= */
-
-/* Default badge već imaš; ovdje dodajemo samo varijante (boje).
-   Ne mijenjamo tvoju postojeću .badge bazu. */
 
 /* STATUS */
 .badge--status-new {
@@ -580,8 +574,9 @@ a {
   color: #1b5a2f;
 }
 
+
 /* =========================================================
-   7B) AI CATEGORY BADGES
+   8B) AI CATEGORY BADGES
    ========================================================= */
 
 /* Default / fallback */

@@ -16,7 +16,6 @@ from dotenv import load_dotenv
 
 load_dotenv() # .env se učitava u os.environ
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY") #čitanje API key-a
-AI_ENABLED = os.getenv("AI_ENABLED", "false").lower() == "true"
 
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -136,11 +135,10 @@ CORS_ALLOWED_ORIGINS = [
 
 
 
-# AI classification engine:
-# - "rules"  -> lokalna rule-based klasifikacija (bez troškova)
-# - "openai" -> kasnije (kad dodaš OpenAI implementaciju)
-AI_CLASSIFIER_ENGINE = "rules"
+# AI classifier engine: "rules" | "openai"
+AI_CLASSIFIER_ENGINE = "openai"
 
-# Ako želiš kasnije HYBRID: prvo rules, pa OpenAI samo ako je rezultat slab
+# Model za klasifikaciju
+AI_CLASSIFIER_MODEL = "gpt-4o-mini"
 AI_CLASSIFIER_HYBRID_FALLBACK = False   # za sad False da nema troška
 AI_CLASSIFIER_MIN_CONFIDENCE = 0.60     # prag ispod kojeg bi fallback radio

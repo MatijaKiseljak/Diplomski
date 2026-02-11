@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils import timezone
+from django.conf import settings
 # Create your models here.
 
 class EmailAICategory(models.TextChoices):
@@ -118,6 +119,37 @@ class Email(models.Model):
     def __str__(self):
         return f"[{self.id}] {self.subject}"
 
+
+     # --- ticket / assignment (priprema za korisnike i analitiku) ---
+    assigned_to = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="assigned_emails",
+        help_text="Korisnik kojem je ticket dodijeljen (agent).",
+    )
+
+    assigned_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text="Vrijeme dodjele ticketa agentu.",
+    )
+
+    closed_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="closed_emails",
+        help_text="Korisnik koji je zatvorio ticket.",
+    )
+
+    closed_at = models.DateTimeField(
+        null=True,
+        blank=True,
+        help_text="Vrijeme zatvaranja ticketa.",
+    )
 
 class EmailDraft(models.Model):
     email = models.OneToOneField ( # one-to-one relacija na mail
