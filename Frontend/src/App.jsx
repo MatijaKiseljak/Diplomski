@@ -4,6 +4,7 @@ import "./App.css";
 import InboxPage from "./pages/InboxPage";
 import EmailDetailPage from "./pages/EmailDetailPage";
 import AppShell from "./layout/AppShell";
+import MarketingPage from "./pages/MarketingPage";
 
 export default function App() {
   return (
@@ -21,6 +22,9 @@ export default function App() {
           {/* RELATIVNE putanje unutar layout routea */}
           <Route path="emails" element={<InboxPage />} />
           <Route path="emails/:id" element={<EmailDetailPage />} />
+
+          {/* Marketing */}
+          <Route path="marketing" element={<MarketingPage />} />
         </Route>
 
         {/* Fallback */}

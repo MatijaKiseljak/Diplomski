@@ -46,6 +46,8 @@ INSTALLED_APPS = [
     'rest_framework',
     'api.apps.ApiConfig', #umjesto api
     'corsheaders',
+    'marketing',
+    'analytics',
 ]
 
 MIDDLEWARE = [
@@ -142,3 +144,14 @@ AI_CLASSIFIER_ENGINE = "openai"
 AI_CLASSIFIER_MODEL = "gpt-4o-mini"
 AI_CLASSIFIER_HYBRID_FALLBACK = False   # za sad False da nema troška
 AI_CLASSIFIER_MIN_CONFIDENCE = 0.60     # prag ispod kojeg bi fallback radio
+
+
+
+# Marketing AI generator engine: "stub" | "openai"
+MARKETING_AI_ENGINE = "openai"
+
+# Model za generiranje marketing sadržaja
+MARKETING_AI_MODEL = "gpt-4o-mini"
+
+# Safety: fallback na stub ako OpenAI pukne / nema ključa
+MARKETING_AI_FALLBACK_TO_STUB = True

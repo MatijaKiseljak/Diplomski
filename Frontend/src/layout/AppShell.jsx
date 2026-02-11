@@ -37,11 +37,16 @@ export default function AppShell() {
   const itemClass = (isActive) => `sidebarItem${isActive ? " active" : ""}`;
 
   /**
-   * Sidebar "active" logika vrijedi samo kad smo na listi "/emails".
+   * Sidebar "active" logika za email vrijedi samo kad smo na listi "/emails".
    * Ako si na "/emails/16", ne želimo da sidebar stavke budu aktivne
    * (osim ako kasnije ne odlučiš drugačije).
    */
   const onEmailList = location.pathname === "/emails";
+
+  /**
+   * Marketing route
+   */
+  const onMarketing = location.pathname === "/marketing";
 
   /**
    * Default Inbox ponašanje:
@@ -105,6 +110,14 @@ export default function AppShell() {
           {/* Sent (folder) - još nema backend endpoint/filter (za kasnije) */}
           <Link to="/emails?folder=sent" className={itemClass(sentActive)}>
             Sent
+          </Link>
+
+          {/* Divider (opcionalno, ako ti CSS nema ništa specijalno, ovo je safe) */}
+          <div style={{ margin: "12px 0", borderTop: "1px solid rgba(255,255,255,0.08)" }} />
+
+          {/* Marketing */}
+          <Link to="/marketing" className={itemClass(onMarketing)}>
+            Marketing
           </Link>
         </nav>
       </aside>
