@@ -14,6 +14,7 @@ from .services.ai import generate_marketing_content, suggest_marketing_actions
 
 from .services.signals import MarketingSignalService
 from analytics.services.events import AnalyticsEventService, TrackContext
+from analytics.services.snapshots import AnalyticsSnapshotService
 
 
 class MarketingContentViewSet(viewsets.ModelViewSet):
@@ -125,37 +126,66 @@ class MarketingContentViewSet(viewsets.ModelViewSet):
 
     @action(detail=False, methods=["post"])
     def suggest(self, request):
-        signals = MarketingSignalService.get_signals()
+        language = (request.data.get("language") or "hr").strip() or "hr"
+        industry = (request.data.get("industry") or "IT oprema").strip() or "IT oprema"
+        range_param = (request.data.get("range") or "30d").strip().lower() or "30d"
+
+        # TTL (npr. 24h) – ako je snapshot star ili ga nema, refresh
+        snapshot = AnalyticsSnapshotService.get_or_create_latest(
+            range_param=range_param,
+            max_age_hours=24,
+            source_if_created="auto_marketing",
+            user=request.user,
+        )
+
+        signals = snapshot.signals or []
 
         result = suggest_marketing_actions(
-            signals,
+            signals=signals,
             payload={
-                "language": request.data.get("language", "hr"),
-                "industry": "IT oprema",
+                "language": language,
+                "industry": industry,
+                "range": range_param,
+                "signals_source": "snapshot_ttl",
             },
         )
+
+        user = request.user if request.user.is_authenticated else None
 
         obj = MarketingContent.objects.create(
             type=MarketingContentType.SUGGESTIONS,
             tone=MarketingTone.NEUTRAL,
             title="AI prijedlozi kampanja",
-            input_description="Automatski generirani prijedlozi na temelju sezonskih i poslovnih signala.",
-            language=request.data.get("language", "hr"),
+            input_description="Automatski generirani prijedlozi na temelju analytics snapshot-a (TTL).",
+            language=language,
             generated_text="",
             status=MarketingStatus.DRAFT,
             ai_meta={
-                **result["meta"],
-                "suggestions": result["suggestions"],
+                **(result.get("meta") or {}),
+                "signals_source": "snapshot_ttl",
+                "range": range_param,
+                "snapshot_id": snapshot.id,
+                "snapshot_created_at": snapshot.created_at.isoformat() if snapshot.created_at else None,
+                "signals_used": signals,
+                "suggestions": result.get("suggestions") or [],
             },
-            created_by=request.user if request.user.is_authenticated else None,
+            created_by=user,
         )
+
         AnalyticsEventService.track(
-            ctx=TrackContext(source="marketing", actor_id=request.user.id if request.user.is_authenticated else None),
+            ctx=TrackContext(
+                source="marketing",
+                actor_id=user.id if user else None,
+            ),
             event_type="suggestions_generated",
             entity_type="marketing_content",
             entity_id=str(obj.id),
             payload={
                 "language": obj.language,
+                "range": range_param,
+                "signals_source": "snapshot_ttl",
+                "snapshot_id": snapshot.id,
+                "signals_count": len(signals or []),
                 "suggestions_count": len((obj.ai_meta or {}).get("suggestions") or []),
                 "ai_model": (obj.ai_meta or {}).get("model"),
             },
@@ -163,6 +193,7 @@ class MarketingContentViewSet(viewsets.ModelViewSet):
 
         serializer = self.get_serializer(obj)
         return Response(serializer.data, status=status.HTTP_201_CREATED)
+
 
     @action(detail=True, methods=["post"])
     def generate_from_suggestion(self, request, pk=None):

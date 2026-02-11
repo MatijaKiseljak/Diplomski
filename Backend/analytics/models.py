@@ -28,11 +28,83 @@ class AnalyticsEvent(models.Model):
 
     class Meta:
         indexes = [
+            # Najčešći pattern za summary/trends:
+            models.Index(fields=["source", "event_type", "occurred_at"]),
+
+            # Ako često filtriraš samo po source + time window:
             models.Index(fields=["source", "occurred_at"]),
-            models.Index(fields=["entity_type", "entity_id"]),
+
+            # Ako radiš breakdown po event_type u vremenu:
             models.Index(fields=["event_type", "occurred_at"]),
+
+            # Ako radiš drilldown na entitet:
+            models.Index(fields=["entity_type", "entity_id"]),
         ]
         ordering = ["-occurred_at", "-id"]
 
     def __str__(self) -> str:
         return f"{self.source}:{self.event_type} @ {self.occurred_at}"
+
+class AnalyticsSnapshot(models.Model):
+    # npr "7d", "30d"
+    range = models.CharField(max_length=10, default="7d")
+
+    # summary JSON + signals JSON (zamrznuto stanje)
+    summary = models.JSONField(default=dict, blank=True)
+    signals = models.JSONField(default=list, blank=True)
+
+    # metadata
+    source = models.CharField(max_length=50, default="manual")  # manual / cron / system
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="analytics_snapshots",
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["range", "created_at"]),
+        ]
+
+    def __str__(self):
+        return f"AnalyticsSnapshot({self.range}) @ {self.created_at:%Y-%m-%d %H:%M}"
+    
+
+class AnalyticsInsight(models.Model):
+    range = models.CharField(max_length=10, default="30d", db_index=True)
+
+    snapshot = models.ForeignKey(
+        "analytics.AnalyticsSnapshot",
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="insights",
+    )
+
+    # struktura koju će AI vratiti (insights/recommendations/risks)
+    content = models.JSONField(default=dict, blank=True)
+
+    # audit/meta
+    ai_meta = models.JSONField(default=dict, blank=True)
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name="analytics_insights",
+    )
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["range", "created_at"]),
+        ]
+
+    def __str__(self):
+        return f"AnalyticsInsight({self.range}) @ {self.created_at:%Y-%m-%d %H:%M}"

@@ -5,6 +5,9 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from typing import Any, Dict, List, Optional
 
+from analytics.services.signals import AnalyticsSignalEngine
+from analytics.services.summary import AnalyticsSummaryService
+from analytics.services.signals import AnalyticsSignalEngine
 
 @dataclass
 class MarketingSignals:
@@ -15,38 +18,21 @@ class MarketingSignals:
 
 
 class MarketingSignalService:
-    """
-    MVP: mock signali + pametni kalendar (bez hardcode datuma).
-    Kasnije: mock zamijeni real signalima iz Analytics modula.
-    """
 
     @staticmethod
-    def get_signals(today: Optional[date] = None, horizon_days: int = 45) -> MarketingSignals:
-        today = today or date.today()
+    def get_signals(range_param: str = "30d"):
+        """
+        Dohvaća analytics summary i generira data-driven signale.
+        Ne koristi HTTP niti DRF request.
+        """
 
-        # TODO (kasnije): zamijeni mock s real queryjima/analytics endpointom
-        top_products = [
-            {"sku": "LAP-001", "name": "Laptop 15.6 i5 16GB 512GB", "score": 92},
-            {"sku": "MON-110", "name": "Monitor 27'' QHD", "score": 88},
-        ]
-
-        slow_movers = [
-            {"sku": "PRN-020", "name": "Laserski printer", "days_no_sale": 18},
-        ]
-
-        high_stock = [
-            {"sku": "ACC-777", "name": "USB-C hub", "stock": 240},
-        ]
-
-        upcoming_events = EventCalendarService.get_upcoming_events(today=today, horizon_days=horizon_days)
-
-        return MarketingSignals(
-            top_products=top_products,
-            slow_movers=slow_movers,
-            high_stock=high_stock,
-            upcoming_events=upcoming_events,
+        summary = AnalyticsSummaryService.build_summary(
+            range_param=range_param
         )
 
+        signals = AnalyticsSignalEngine.generate_from_summary(summary)
+
+        return signals
 
 class EventCalendarService:
     """

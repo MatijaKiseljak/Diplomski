@@ -1,11 +1,11 @@
 from __future__ import annotations
 
-from typing import Any, Dict, List
+from typing import Any, Dict, List, Union
 import json
 
 from django.conf import settings
 
-from openai import OpenAI  # pip install openai
+from openai import OpenAI 
 
 
 def _has_openai_key() -> bool:
@@ -161,31 +161,70 @@ def generate_marketing_content(payload: Dict[str, Any]) -> Dict[str, Any]:
         raise
 
 
-def suggest_marketing_actions(signals: Dict[str, Any], payload: Dict[str, Any]) -> Dict[str, Any]:
+from typing import Any, Dict, List, Union
+import json
+
+
+def suggest_marketing_actions(
+    signals: Union[List[Dict[str, Any]], Dict[str, Any], None],
+    payload: Dict[str, Any],
+) -> Dict[str, Any]:
     """
     Predloži kampanje (ideje) na temelju signala.
+
+    signals:
+      - NOVO (preporučeno): List[{"type": str, "strength": float, "reason": str, ...}]
+      - kompatibilno: Dict[str, Any] (legacy/mock)
+
     -> {"suggestions": [...], "meta": {...}}
     """
     engine = getattr(settings, "MARKETING_AI_ENGINE", "stub")
     if engine != "openai" or not _has_openai_key():
-        return _stub_suggest(signals, payload)
+        return _stub_suggest(signals or [], payload)
 
     model = getattr(settings, "MARKETING_AI_MODEL", "gpt-4o-mini")
-    language = payload.get("language") or "hr"
-    industry = payload.get("industry") or "IT oprema"
+    language = (payload.get("language") or "hr").strip() or "hr"
+    industry = (payload.get("industry") or "IT oprema").strip() or "IT oprema"
+
+    # ---- normalize signals u listu (da ne pucamo na .items)
+    normalized_signals: List[Dict[str, Any]] = []
+
+    if isinstance(signals, list):
+        normalized_signals = [s for s in signals if isinstance(s, dict)]
+    elif isinstance(signals, dict):
+        # legacy: pretvori dict u list (ključ -> type)
+        for k, v in signals.items():
+            normalized_signals.append(
+                {
+                    "type": str(k),
+                    "strength": 0.5,
+                    "reason": f"Legacy signal '{k}'",
+                    "value": v,
+                }
+            )
+    else:
+        normalized_signals = []
+
+    # Za prompt: AI bolje radi kad ima i JSON i “human readable” sažetak
+    signals_json = json.dumps(normalized_signals, ensure_ascii=False)
+
+    signal_lines = []
+    for s in normalized_signals:
+        signal_lines.append(
+            f"- {s.get('type')} | snaga: {s.get('strength')} | razlog: {s.get('reason')}"
+        )
+    signals_text = "\n".join(signal_lines) if signal_lines else "- (nema signala)"
 
     system = (
         f"Ti si marketing strateg za {industry}. "
         "Predloži 3 kampanje koje su izvedive i konkretne. "
-        "Nemoj navoditi previše općenito. "
-        "Vrati striktno JSON u dogovorenom formatu."
+        "Ne budi općenit. "
+        "Vrati striktno JSON u dogovorenom formatu (bez dodatnog teksta)."
     )
-
-    # signals može biti dict (top_products, slow_movers, upcoming_events...)
-    signals_json = json.dumps(signals or {}, ensure_ascii=False)
 
     user = (
         f"Jezik: {language}\n"
+        f"Signali (sažetak):\n{signals_text}\n\n"
         f"Signali (JSON): {signals_json}\n\n"
         "Vrati JSON točno u ovom formatu:\n"
         "{\n"
@@ -212,8 +251,18 @@ def suggest_marketing_actions(signals: Dict[str, Any], payload: Dict[str, Any]) 
 
         raw = (resp.output_text or "").strip()
 
-        # očekujemo JSON — ali da budemo robustni, probamo parse
-        data = json.loads(raw)
+        # očekujemo JSON — ali da budemo robustni:
+        # 1) prvo pokušaj direktno json.loads
+        # 2) ako fail, pokušaj izvući prvi {...} blok (rudimentarno)
+        try:
+            data = json.loads(raw)
+        except Exception:
+            start = raw.find("{")
+            end = raw.rfind("}")
+            if start != -1 and end != -1 and end > start:
+                data = json.loads(raw[start : end + 1])
+            else:
+                raise
 
         suggestions: List[Dict[str, Any]] = data.get("suggestions") or []
 
@@ -222,15 +271,19 @@ def suggest_marketing_actions(signals: Dict[str, Any], payload: Dict[str, Any]) 
             "model": model,
             "language": language,
             "response_id": getattr(resp, "id", None),
-            "signals_used": {k: (len(v) if isinstance(v, list) else 1) for k, v in (signals or {}).items()},
+            # audit-friendly: spremi sažete signale + count
+            "signals_used_count": len(normalized_signals),
+            "signals_used": normalized_signals,
         }
 
         return {"suggestions": suggestions, "meta": meta}
 
     except Exception as e:
         if getattr(settings, "MARKETING_AI_FALLBACK_TO_STUB", True):
-            out = _stub_suggest(signals, payload)
-            out["meta"]["fallback_reason"] = str(e)
-            out["meta"]["provider"] = "stub_fallback"
+            out = _stub_suggest(normalized_signals, payload)
+            out_meta = out.get("meta") or {}
+            out_meta["fallback_reason"] = str(e)
+            out_meta["provider"] = "stub_fallback"
+            out["meta"] = out_meta
             return out
         raise
