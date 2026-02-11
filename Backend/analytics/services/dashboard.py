@@ -1,7 +1,8 @@
 from datetime import timedelta
-from typing import Any, Dict, Optional
+from typing import Any, Dict
 
 from django.utils import timezone
+from django.utils.dateparse import parse_datetime
 
 from analytics.services.snapshots import AnalyticsSnapshotService
 from analytics.services.trends import AnalyticsTrendsService
@@ -29,9 +30,94 @@ class AnalyticsDashboardService:
             "window": {"current": {}, "previous": {}},
             "marketing": {
                 "totals": {"generated": 0, "approved": 0, "approval_rate_pct": 0.0},
+                # NOTE: totals_prev je NULL jer bez realnih podataka ne želimo krivi delta
+                "totals_prev": None,
                 "points": [],
             },
         }
+
+    @staticmethod
+    def _parse_iso_dt(value: Any):
+        """
+        Snapshot summary window najčešće sadrži ISO string.
+        parse_datetime podržava timezone u stringu; ako nema TZ, Django može vratiti naive dt.
+        """
+        if not value:
+            return None
+        if hasattr(value, "tzinfo"):
+            return value
+        if isinstance(value, str):
+            return parse_datetime(value)
+        return None
+
+    @staticmethod
+    def _compute_marketing_totals_prev_from_window(
+        *,
+        trends: Dict[str, Any],
+        snapshot_summary: Dict[str, Any],
+        errors: Dict[str, str],
+    ):
+        """
+        Pokušaj izračuna totals_prev pomoću prethodnog windowa.
+        Ovo je namjerno "soft": ako TrendsService nema odgovarajuću metodu, vraćamo None.
+
+        Očekivani output: dict s istim ključevima kao totals (generated, approved, ...),
+        ili None ako nije moguće izračunati.
+        """
+        try:
+            window = (snapshot_summary or {}).get("window") or {}
+            prev = window.get("previous") or {}
+
+            prev_from = AnalyticsDashboardService._parse_iso_dt(prev.get("from"))
+            prev_to = AnalyticsDashboardService._parse_iso_dt(prev.get("to"))
+
+            if not prev_from or not prev_to:
+                return None
+
+            # Preferiraj metodu koja računa totals za zadani prozor (ako postoji).
+            # Nazive držimo fleksibilnima da ne moraš točno po ovom imenovati.
+            candidates = [
+                "build_marketing_totals_for_window",
+                "build_marketing_totals",
+                "get_marketing_totals_for_window",
+                "get_marketing_totals",
+                "compute_marketing_totals_for_window",
+                "compute_marketing_totals",
+            ]
+
+            fn = None
+            for name in candidates:
+                maybe = getattr(AnalyticsTrendsService, name, None)
+                if callable(maybe):
+                    fn = maybe
+                    break
+
+            if not fn:
+                return None
+
+            # Pokušaj poziva s najčešćim potpisima (kwargs).
+            # Ako tvoja metoda prima drugačije, samo uskladi ovdje.
+            try:
+                return fn(window_from=prev_from, window_to=prev_to)
+            except TypeError:
+                pass
+
+            try:
+                return fn(from_dt=prev_from, to_dt=prev_to)
+            except TypeError:
+                pass
+
+            try:
+                return fn(start=prev_from, end=prev_to)
+            except TypeError:
+                pass
+
+            # Ako ništa ne odgovara, odustani bez rušenja.
+            return None
+
+        except Exception as e:
+            errors["trends_totals_prev"] = str(e)
+            return None
 
     @staticmethod
     def build_dashboard(
@@ -93,6 +179,19 @@ class AnalyticsDashboardService:
 
         if not trends:
             trends = AnalyticsDashboardService._empty_trends(range_param=range_param, bucket=bucket_safe)
+        else:
+            # ✅ Dodaj totals_prev u marketing (ako možemo izračunati)
+            # Ne koristimo nule kao fallback jer bi delta izgledao “realno” a bio bi kriv.
+            marketing = trends.get("marketing") or {}
+            totals_prev = AnalyticsDashboardService._compute_marketing_totals_prev_from_window(
+                trends=trends,
+                snapshot_summary=snapshot_payload.get("summary") or {},
+                errors=errors,
+            )
+
+            # Stabiliziraj shape (frontend očekuje totals_prev key)
+            marketing["totals_prev"] = totals_prev
+            trends["marketing"] = marketing
 
         # --- Insight (TTL) - nikad ne smije crashati dashboard
         insight = None

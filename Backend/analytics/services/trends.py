@@ -1,5 +1,5 @@
 from datetime import timedelta
-from typing import Any, Dict, List, Literal
+from typing import Any, Dict, List, Literal, Optional
 
 from django.db.models import Count
 from django.db.models.functions import TruncDay, TruncHour
@@ -25,6 +25,33 @@ class AnalyticsTrendsService:
     @staticmethod
     def _bucket_expr(bucket: Bucket):
         return TruncHour("occurred_at") if bucket == "hour" else TruncDay("occurred_at")
+
+    @staticmethod
+    def build_marketing_totals_for_window(*, window_from, window_to) -> Dict[str, Any]:
+        """
+        Totals za zadani vremenski prozor. Ovo koristimo za totals_prev (previous window).
+        Vraća isti shape kao marketing.totals.
+        """
+        base = AnalyticsEvent.objects.filter(
+            source="marketing",
+            occurred_at__gte=window_from,
+            occurred_at__lt=window_to,
+        )
+
+        def count_type(event_type: str) -> int:
+            return int(base.filter(event_type=event_type).count() or 0)
+
+        totals = {
+            "generated": count_type("content_generated"),
+            "approved": count_type("content_approved"),
+            "archived": count_type("content_archived"),
+            "generated_from_suggestion": count_type("content_generated_from_suggestion"),
+            "suggestions_generated": count_type("suggestions_generated"),
+        }
+        totals["approval_rate_pct"] = (
+            round((totals["approved"] / totals["generated"]) * 100, 2) if totals["generated"] else 0.0
+        )
+        return totals
 
     @staticmethod
     def build_marketing_trends(*, range_param: str | None = "30d", bucket: Bucket = "day") -> Dict[str, Any]:
@@ -87,14 +114,8 @@ class AnalyticsTrendsService:
                 }
             )
 
-        totals = {
-            "generated": sum(p["generated"] for p in points),
-            "approved": sum(p["approved"] for p in points),
-            "archived": sum(p["archived"] for p in points),
-            "generated_from_suggestion": sum(p["generated_from_suggestion"] for p in points),
-            "suggestions_generated": sum(p["suggestions_generated"] for p in points),
-        }
-        totals["approval_rate_pct"] = round((totals["approved"] / totals["generated"]) * 100, 2) if totals["generated"] else 0.0
+        # totals računaj “točno” iz prozora (ne iz points), da bude robustno i za buduće promjene
+        totals = AnalyticsTrendsService.build_marketing_totals_for_window(window_from=since, window_to=now)
 
         return {
             "range": f"{days}d",

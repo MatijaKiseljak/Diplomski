@@ -5,6 +5,7 @@ import InboxPage from "./pages/InboxPage";
 import EmailDetailPage from "./pages/EmailDetailPage";
 import AppShell from "./layout/AppShell";
 import MarketingPage from "./pages/MarketingPage";
+import AnalyticsPage from "./pages/AnalyticsPage";
 
 export default function App() {
   return (
@@ -26,7 +27,7 @@ export default function App() {
           {/* Marketing */}
           <Route path="marketing" element={<MarketingPage />} />
         </Route>
-
+        <Route path="/analytics" element={<AnalyticsPage />} />
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/emails" replace />} />
       </Routes>

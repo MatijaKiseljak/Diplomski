@@ -24,5 +24,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path("api/", include("api.urls")), #inbox modul
     path("marketing/", include("marketing.urls")), #marketing modul
-    path("analytics/", include("analytics.urls")), #analytics modul
+    path("api/analytics/", include("analytics.urls")), #analytics modul
 ]
