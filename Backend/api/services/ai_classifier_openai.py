@@ -94,3 +94,14 @@ BODY:
         risk=data.get("risk", EmailAIRisk.LOW),
         allowed_response=data.get("allowed_response", EmailAIAllowedResponse.DRAFT),
     )
+
+def generate_email_response(prompt):
+    response = client.chat.completions.create(
+        model="gpt-4",
+        temperature=0.3,
+        messages=[
+            {"role": "system", "content": "Ti si profesionalni poslovni asistent."},
+            {"role": "user", "content": prompt}
+        ]
+    )
+    return response.choices[0].message.content

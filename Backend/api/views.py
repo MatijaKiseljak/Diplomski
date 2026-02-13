@@ -554,3 +554,15 @@ class AnalyzeEmailView(APIView):
             },
             status=status.HTTP_200_OK,
         )
+
+
+def generate_analytics_insight(metrics: dict) -> str:
+    prompt = f"""
+    Analiziraj sljedeće poslovne metrike:
+    - Ukupno obrađenih poruka: {metrics['total']}
+    - Stopa prihvaćanja AI nacrta: {metrics['approval_rate']}%
+    - Prosječno vrijeme zatvaranja: {metrics['avg_close_time']} sati
+
+    Generiraj kratke uvide i preporuke.
+    """
+    return call_llm(prompt) # type: ignore
