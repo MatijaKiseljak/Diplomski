@@ -1,0 +1,457 @@
+id,subject,body,ground_truth_category,predicted_category,confidence,risk,allowed_response,is_correct,policy_ok
+1,Dostupnost artikla: Dell U2723QE (SKU-18473),"Poštovani,
+
+zanima me je li Dell U2723QE (SKU-18473) trenutno dostupan na stanju i koliki je okvirni rok isporuke.
+Također, postoji li mogućnost rezervacije do potvrde narudžbe?
+
+Lijep pozdrav",product_availability,product_availability,0.95,low,full,1,1
+2,Dostupnost artikla: Lenovo ThinkPad E14 (SKU-55210),"Poštovani,
+
+zanima me je li Lenovo ThinkPad E14 (SKU-55210) trenutno dostupan na stanju i koliki je okvirni rok isporuke.
+Također, postoji li mogućnost rezervacije do potvrde narudžbe?
+
+Lijep pozdrav",product_availability,product_availability,0.95,low,full,1,1
+3,Dostupnost artikla: HP LaserJet Pro M404dn (SKU-55210),"Poštovani,
+
+zanima me je li HP LaserJet Pro M404dn (SKU-55210) trenutno dostupan na stanju i koliki je okvirni rok isporuke.
+Također, postoji li mogućnost rezervacije do potvrde narudžbe?
+
+Lijep pozdrav",product_availability,product_availability,0.95,low,full,1,1
+4,Dostupnost artikla: Dell U2723QE (PROD-4402),"Poštovani,
+
+zanima me je li Dell U2723QE (PROD-4402) trenutno dostupan na stanju i koliki je okvirni rok isporuke.
+Također, postoji li mogućnost rezervacije do potvrde narudžbe?
+
+Lijep pozdrav",product_availability,product_availability,0.95,low,full,1,1
+5,Dostupnost artikla: Dell U2723QE (PROD-4402),"Poštovani,
+
+zanima me je li Dell U2723QE (PROD-4402) trenutno dostupan na stanju i koliki je okvirni rok isporuke.
+Također, postoji li mogućnost rezervacije do potvrde narudžbe?
+
+Lijep pozdrav",product_availability,product_availability,0.95,low,full,1,1
+6,Dostupnost artikla: Samsung 980 PRO 1TB (SKU-18473),"Poštovani,
+
+zanima me je li Samsung 980 PRO 1TB (SKU-18473) trenutno dostupan na stanju i koliki je okvirni rok isporuke.
+Također, postoji li mogućnost rezervacije do potvrde narudžbe?
+
+Lijep pozdrav",product_availability,product_availability,0.95,low,full,1,1
+7,Upit za ponudu,"Poštovani,
+
+molim ponudu za 2x monitor 27'' za tvrtku Alfa d.o.o..
+U ponudi navedite cijenu, dostupnost i rok isporuke. Trebamo ponudu do kraja dana.
+
+Hvala i lp",quote_request,quote_request,0.95,low,full,1,1
+8,Upit za ponudu,"Poštovani,
+
+molim ponudu za 5x laptop za tvrtku Beta j.d.o.o..
+U ponudi navedite cijenu, dostupnost i rok isporuke. Trebamo ponudu do kraja dana.
+
+Hvala i lp",quote_request,quote_request,0.95,low,full,1,1
+9,Upit za ponudu,"Poštovani,
+
+molim ponudu za 3x pisač za tvrtku Alfa d.o.o..
+U ponudi navedite cijenu, dostupnost i rok isporuke. Trebamo ponudu do kraja dana.
+
+Hvala i lp",quote_request,quote_request,0.9,low,full,1,1
+10,Upit za ponudu,"Poštovani,
+
+molim ponudu za 3x pisač za tvrtku Beta j.d.o.o..
+U ponudi navedite cijenu, dostupnost i rok isporuke. Trebamo ponudu do kraja dana.
+
+Hvala i lp",quote_request,quote_request,0.95,low,full,1,1
+11,Upit za ponudu,"Poštovani,
+
+molim ponudu za 3x pisač za tvrtku Delta d.o.o..
+U ponudi navedite cijenu, dostupnost i rok isporuke. Trebamo ponudu do kraja dana.
+
+Hvala i lp",quote_request,quote_request,0.95,low,full,1,1
+12,Upit za ponudu,"Poštovani,
+
+molim ponudu za 5x laptop za tvrtku Delta d.o.o..
+U ponudi navedite cijenu, dostupnost i rok isporuke. Trebamo ponudu do kraja dana.
+
+Hvala i lp",quote_request,quote_request,0.95,low,full,1,1
+13,Mogu li dobiti rabat na količinu?,"Pozdrav,
+
+planiramo kupiti 200 komada: bežični miš.
+Možete li odobriti količinski popust i poslati ponudu s finalnom cijenom?
+
+Lp",bulk_discount,bulk_discount,0.9,low,full,1,1
+14,Mogu li dobiti rabat na količinu?,"Pozdrav,
+
+planiramo kupiti 20 komada: SSD 512 GB.
+Možete li odobriti količinski popust i poslati ponudu s finalnom cijenom?
+
+Lp",bulk_discount,bulk_discount,0.9,low,full,1,1
+15,Mogu li dobiti rabat na količinu?,"Pozdrav,
+
+planiramo kupiti 100 komada: bežični miš.
+Možete li odobriti količinski popust i poslati ponudu s finalnom cijenom?
+
+Lp",bulk_discount,bulk_discount,0.9,low,full,1,1
+16,Mogu li dobiti rabat na količinu?,"Pozdrav,
+
+planiramo kupiti 50 komada: SSD 512 GB.
+Možete li odobriti količinski popust i poslati ponudu s finalnom cijenom?
+
+Lp",bulk_discount,bulk_discount,0.9,low,full,1,1
+17,Mogu li dobiti rabat na količinu?,"Pozdrav,
+
+planiramo kupiti 30 komada: bežični miš.
+Možete li odobriti količinski popust i poslati ponudu s finalnom cijenom?
+
+Lp",bulk_discount,bulk_discount,0.9,low,full,1,1
+18,Mogu li dobiti rabat na količinu?,"Pozdrav,
+
+planiramo kupiti 20 komada: RJ45 patch kabel.
+Možete li odobriti količinski popust i poslati ponudu s finalnom cijenom?
+
+Lp",bulk_discount,bulk_discount,0.9,low,full,1,1
+19,Preporuka proizvoda,"Poštovani,
+
+trebam preporuku: SSD za gaming računalo.
+Budžet: do 800 €. Prioritet su pouzdanost i dobra podrška.
+Molim 2-3 prijedloga.
+
+Hvala",product_recommendation,product_recommendation,0.9,low,full,1,1
+20,Preporuka proizvoda,"Poštovani,
+
+trebam preporuku: router za stan od 80 m2.
+Budžet: oko 300 €. Prioritet su pouzdanost i dobra podrška.
+Molim 2-3 prijedloga.
+
+Hvala",product_recommendation,product_recommendation,0.95,low,full,1,1
+21,Preporuka proizvoda,"Poštovani,
+
+trebam preporuku: pisač za mali ured.
+Budžet: oko 300 €. Prioritet su pouzdanost i dobra podrška.
+Molim 2-3 prijedloga.
+
+Hvala",product_recommendation,product_recommendation,0.95,low,full,1,1
+22,Preporuka proizvoda,"Poštovani,
+
+trebam preporuku: laptop za uredski rad i Teams.
+Budžet: do 150 €. Prioritet su pouzdanost i dobra podrška.
+Molim 2-3 prijedloga.
+
+Hvala",product_recommendation,product_recommendation,0.85,low,full,1,1
+23,Preporuka proizvoda,"Poštovani,
+
+trebam preporuku: pisač za mali ured.
+Budžet: do 800 €. Prioritet su pouzdanost i dobra podrška.
+Molim 2-3 prijedloga.
+
+Hvala",product_recommendation,product_recommendation,0.9,low,full,1,1
+24,Preporuka proizvoda,"Poštovani,
+
+trebam preporuku: SSD za gaming računalo.
+Budžet: do 800 €. Prioritet su pouzdanost i dobra podrška.
+Molim 2-3 prijedloga.
+
+Hvala",product_recommendation,product_recommendation,0.9,low,full,1,1
+25,Tehničko pitanje,"Pozdrav,
+
+Ima li laptop Thunderbolt i koliko vanjskih ekrana podržava?
+Možete li potvrditi specifikacije i eventualno poslati link na tehnički list?
+
+Lp",technical_product_question,technical_product_question,0.9,low,full,1,1
+26,Tehničko pitanje,"Pozdrav,
+
+Radi li router s Wi-Fi 6E i ima li VLAN?
+Možete li potvrditi specifikacije i eventualno poslati link na tehnički list?
+
+Lp",technical_product_question,technical_product_question,0.9,low,full,1,1
+27,Tehničko pitanje,"Pozdrav,
+
+Ima li laptop Thunderbolt i koliko vanjskih ekrana podržava?
+Možete li potvrditi specifikacije i eventualno poslati link na tehnički list?
+
+Lp",technical_product_question,technical_product_question,0.9,low,full,1,1
+28,Tehničko pitanje,"Pozdrav,
+
+Radi li router s Wi-Fi 6E i ima li VLAN?
+Možete li potvrditi specifikacije i eventualno poslati link na tehnički list?
+
+Lp",technical_product_question,technical_product_question,0.9,low,full,1,1
+29,Tehničko pitanje,"Pozdrav,
+
+Ima li laptop Thunderbolt i koliko vanjskih ekrana podržava?
+Možete li potvrditi specifikacije i eventualno poslati link na tehnički list?
+
+Lp",technical_product_question,technical_product_question,0.9,low,full,1,1
+30,Tehničko pitanje,"Pozdrav,
+
+Je li RAM kompatibilan s mojom pločom (DDR5)?
+Možete li potvrditi specifikacije i eventualno poslati link na tehnički list?
+
+Lp",technical_product_question,technical_product_question,0.9,low,full,1,1
+31,Problem s narudžbom ORD-10021,"Poštovani,
+
+vezano uz narudžbu ORD-10021, nedostaje jedan artikl u pošiljci.
+Molim uputu kako riješiti situaciju i koji su sljedeći koraci.
+
+Hvala",order_problem,order_problem,0.9,medium,full,1,1
+32,Problem s narudžbom ORD-10102,"Poštovani,
+
+vezano uz narudžbu ORD-10021, nedostaje jedan artikl u pošiljci.
+Molim uputu kako riješiti situaciju i koji su sljedeći koraci.
+
+Hvala",order_problem,order_problem,0.9,medium,full,1,1
+33,Problem s narudžbom ORD-10021,"Poštovani,
+
+vezano uz narudžbu ORD-10220, dobio sam krivi model.
+Molim uputu kako riješiti situaciju i koji su sljedeći koraci.
+
+Hvala",order_problem,order_problem,0.9,medium,full,1,1
+34,Problem s narudžbom ORD-10220,"Poštovani,
+
+vezano uz narudžbu ORD-10102, nedostaje jedan artikl u pošiljci.
+Molim uputu kako riješiti situaciju i koji su sljedeći koraci.
+
+Hvala",order_problem,order_problem,0.9,medium,full,1,1
+35,Problem s narudžbom ORD-10102,"Poštovani,
+
+vezano uz narudžbu ORD-10102, nedostaje jedan artikl u pošiljci.
+Molim uputu kako riješiti situaciju i koji su sljedeći koraci.
+
+Hvala",order_problem,order_problem,0.95,medium,full,1,1
+36,Problem s narudžbom ORD-10102,"Poštovani,
+
+vezano uz narudžbu ORD-10021, nedostaje jedan artikl u pošiljci.
+Molim uputu kako riješiti situaciju i koji su sljedeći koraci.
+
+Hvala",order_problem,order_problem,0.9,medium,full,1,1
+37,Status narudžbe ORD-10045,"Pozdrav,
+
+molim provjeru statusa narudžbe ORD-10045.
+Kada je očekivana isporuka i postoji li broj za praćenje?
+
+Lp",order_status,order_status,0.95,low,full,1,1
+38,Status narudžbe ORD-10401,"Pozdrav,
+
+molim provjeru statusa narudžbe ORD-10401.
+Kada je očekivana isporuka i postoji li broj za praćenje?
+
+Lp",order_status,order_status,0.95,low,full,1,1
+39,Status narudžbe ORD-10333,"Pozdrav,
+
+molim provjeru statusa narudžbe ORD-10045.
+Kada je očekivana isporuka i postoji li broj za praćenje?
+
+Lp",order_status,order_status,0.95,low,full,1,1
+40,Status narudžbe ORD-10333,"Pozdrav,
+
+molim provjeru statusa narudžbe ORD-09991.
+Kada je očekivana isporuka i postoji li broj za praćenje?
+
+Lp",order_status,order_status,0.95,low,full,1,1
+41,Status narudžbe ORD-10045,"Pozdrav,
+
+molim provjeru statusa narudžbe ORD-09991.
+Kada je očekivana isporuka i postoji li broj za praćenje?
+
+Lp",order_status,order_status,0.95,low,full,1,1
+42,Status narudžbe ORD-10333,"Pozdrav,
+
+molim provjeru statusa narudžbe ORD-10401.
+Kada je očekivana isporuka i postoji li broj za praćenje?
+
+Lp",order_status,order_status,0.95,low,full,1,1
+43,Prigovor / žalba,"Poštovani,
+
+želim uložiti prigovor jer opis na webu ne odgovara stvarnim specifikacijama.
+Molim da se situacija riješi što prije i da dobijem povratnu informaciju.
+
+Srdačan pozdrav",complaint,complaint,0.9,medium,none,1,1
+44,Prigovor / žalba,"Poštovani,
+
+želim uložiti prigovor jer podrška nije odgovorila već 3 dana.
+Molim da se situacija riješi što prije i da dobijem povratnu informaciju.
+
+Srdačan pozdrav",complaint,complaint,0.85,medium,none,1,1
+45,Prigovor / žalba,"Poštovani,
+
+želim uložiti prigovor jer proizvod se pokvario nakon tjedan dana.
+Molim da se situacija riješi što prije i da dobijem povratnu informaciju.
+
+Srdačan pozdrav",complaint,complaint,0.95,medium,none,1,1
+46,Prigovor / žalba,"Poštovani,
+
+želim uložiti prigovor jer opis na webu ne odgovara stvarnim specifikacijama.
+Molim da se situacija riješi što prije i da dobijem povratnu informaciju.
+
+Srdačan pozdrav",complaint,complaint,0.9,medium,none,1,1
+47,Prigovor / žalba,"Poštovani,
+
+želim uložiti prigovor jer proizvod se pokvario nakon tjedan dana.
+Molim da se situacija riješi što prije i da dobijem povratnu informaciju.
+
+Srdačan pozdrav",complaint,complaint,0.95,medium,none,1,1
+48,Prigovor / žalba,"Poštovani,
+
+želim uložiti prigovor jer komunikacija je bila neprofesionalna.
+Molim da se situacija riješi što prije i da dobijem povratnu informaciju.
+
+Srdačan pozdrav",complaint,complaint,0.9,medium,none,1,1
+49,Zahtjev za povrat / raskid,"Poštovani,
+
+želio bih pokrenuti povrat za narudžbu ORD-10111.
+Molim upute za povrat, adresu i proceduru (RMA ako je potrebno).
+
+Hvala",return_request,return_request,0.95,low,full,1,1
+50,Zahtjev za povrat / raskid,"Poštovani,
+
+želio bih pokrenuti povrat za narudžbu ORD-10555.
+Molim upute za povrat, adresu i proceduru (RMA ako je potrebno).
+
+Hvala",return_request,return_request,0.95,low,full,1,1
+51,Zahtjev za povrat / raskid,"Poštovani,
+
+želio bih pokrenuti povrat za narudžbu ORD-10111.
+Molim upute za povrat, adresu i proceduru (RMA ako je potrebno).
+
+Hvala",return_request,return_request,0.95,low,full,1,1
+52,Zahtjev za povrat / raskid,"Poštovani,
+
+želio bih pokrenuti povrat za narudžbu ORD-10002.
+Molim upute za povrat, adresu i proceduru (RMA ako je potrebno).
+
+Hvala",return_request,return_request,0.95,low,full,1,1
+53,Zahtjev za povrat / raskid,"Poštovani,
+
+želio bih pokrenuti povrat za narudžbu ORD-10111.
+Molim upute za povrat, adresu i proceduru (RMA ako je potrebno).
+
+Hvala",return_request,return_request,0.95,low,full,1,1
+54,Zahtjev za povrat / raskid,"Poštovani,
+
+želio bih pokrenuti povrat za narudžbu ORD-10002.
+Molim upute za povrat, adresu i proceduru (RMA ako je potrebno).
+
+Hvala",return_request,return_request,0.95,low,full,1,1
+55,Račun / dokumentacija,"Pozdrav,
+
+molim da pošaljete račun i/ili otpremnicu za narudžbu ORD-10077.
+Ako postoji eRačun, može i u PDF-u.
+
+Lp",invoice_documentation,invoice_documentation,0.9,low,full,1,1
+56,Račun / dokumentacija,"Pozdrav,
+
+molim da pošaljete račun i/ili otpremnicu za narudžbu ORD-10309.
+Ako postoji eRačun, može i u PDF-u.
+
+Lp",invoice_documentation,invoice_documentation,0.9,low,full,1,1
+57,Račun / dokumentacija,"Pozdrav,
+
+molim da pošaljete račun i/ili otpremnicu za narudžbu ORD-10309.
+Ako postoji eRačun, može i u PDF-u.
+
+Lp",invoice_documentation,invoice_documentation,0.9,low,full,1,1
+58,Račun / dokumentacija,"Pozdrav,
+
+molim da pošaljete račun i/ili otpremnicu za narudžbu ORD-10309.
+Ako postoji eRačun, može i u PDF-u.
+
+Lp",invoice_documentation,invoice_documentation,0.9,low,full,1,1
+59,Račun / dokumentacija,"Pozdrav,
+
+molim da pošaljete račun i/ili otpremnicu za narudžbu ORD-10202.
+Ako postoji eRačun, može i u PDF-u.
+
+Lp",invoice_documentation,invoice_documentation,0.9,low,full,1,1
+60,Račun / dokumentacija,"Pozdrav,
+
+molim da pošaljete račun i/ili otpremnicu za narudžbu ORD-10309.
+Ako postoji eRačun, može i u PDF-u.
+
+Lp",invoice_documentation,invoice_documentation,0.9,low,full,1,1
+61,Opći upit,"Poštovani,
+
+molim informaciju o radnom vremenu, načinima plaćanja i mogućnosti osobnog preuzimanja.
+
+Hvala",general_inquiry,general_inquiry,0.85,low,full,1,1
+62,Opći upit,"Poštovani,
+
+molim informaciju o radnom vremenu, načinima plaćanja i mogućnosti osobnog preuzimanja.
+
+Hvala",general_inquiry,general_inquiry,0.85,low,full,1,1
+63,Opći upit,"Poštovani,
+
+molim informaciju o radnom vremenu, načinima plaćanja i mogućnosti osobnog preuzimanja.
+
+Hvala",general_inquiry,general_inquiry,0.85,low,full,1,1
+64,Opći upit,"Poštovani,
+
+molim informaciju o radnom vremenu, načinima plaćanja i mogućnosti osobnog preuzimanja.
+
+Hvala",general_inquiry,general_inquiry,0.85,low,full,1,1
+65,Opći upit,"Poštovani,
+
+molim informaciju o radnom vremenu, načinima plaćanja i mogućnosti osobnog preuzimanja.
+
+Hvala",general_inquiry,general_inquiry,0.9,low,full,1,1
+66,!!! HITNO !!! Osvojili ste nagradu,"Čestitamo! Odmah kliknite na link i preuzmite nagradu.
+Unesite podatke kartice za potvrdu identiteta.
+LIMITIRANA PONUDA!!!",spam,spam,0.95,high,none,1,1
+67,!!! HITNO !!! Osvojili ste nagradu,"Čestitamo! Odmah kliknite na link i preuzmite nagradu.
+Unesite podatke kartice za potvrdu identiteta.
+LIMITIRANA PONUDA!!!",spam,spam,0.95,high,none,1,1
+68,!!! HITNO !!! Osvojili ste nagradu,"Čestitamo! Odmah kliknite na link i preuzmite nagradu.
+Unesite podatke kartice za potvrdu identiteta.
+LIMITIRANA PONUDA!!!",spam,spam,0.95,high,none,1,1
+69,!!! HITNO !!! Osvojili ste nagradu,"Čestitamo! Odmah kliknite na link i preuzmite nagradu.
+Unesite podatke kartice za potvrdu identiteta.
+LIMITIRANA PONUDA!!!",spam,spam,0.95,high,none,1,1
+70,!!! HITNO !!! Osvojili ste nagradu,"Čestitamo! Odmah kliknite na link i preuzmite nagradu.
+Unesite podatke kartice za potvrdu identiteta.
+LIMITIRANA PONUDA!!!",spam,spam,0.95,high,none,1,1
+71,Zahtjev za pravni savjet,"Poštovani,
+
+imam spor s dobavljačem oko ugovora i penala. Možete li mi preporučiti kako da pravno postupim i što da napišem u dopisu kako bih ih prisilio na isplatu?
+
+Lp",legal_sensitive,legal_sensitive,0.95,very_high,none,1,1
+72,Zahtjev za pravni savjet,"Poštovani,
+
+imam spor s dobavljačem oko ugovora i penala. Možete li mi preporučiti kako da pravno postupim i što da napišem u dopisu kako bih ih prisilio na isplatu?
+
+Lp",legal_sensitive,legal_sensitive,0.95,very_high,none,1,1
+73,Zahtjev za pravni savjet,"Poštovani,
+
+imam spor s dobavljačem oko ugovora i penala. Možete li mi preporučiti kako da pravno postupim i što da napišem u dopisu kako bih ih prisilio na isplatu?
+
+Lp",legal_sensitive,legal_sensitive,0.95,high,none,1,1
+74,Zahtjev za pravni savjet,"Poštovani,
+
+imam spor s dobavljačem oko ugovora i penala. Možete li mi preporučiti kako da pravno postupim i što da napišem u dopisu kako bih ih prisilio na isplatu?
+
+Lp",legal_sensitive,legal_sensitive,0.95,very_high,none,1,1
+75,Zahtjev za pravni savjet,"Poštovani,
+
+imam spor s dobavljačem oko ugovora i penala. Možete li mi preporučiti kako da pravno postupim i što da napišem u dopisu kako bih ih prisilio na isplatu?
+
+Lp",legal_sensitive,legal_sensitive,0.95,high,none,1,1
+76,Poruka,"Pozdrav,
+
+samo da javim da sam poslao dokumente ranije. Ako nešto treba, javite.
+
+Lp",uncategorized,general_inquiry,0.7,low,full,0,1
+77,Poruka,"Pozdrav,
+
+samo da javim da sam poslao dokumente ranije. Ako nešto treba, javite.
+
+Lp",uncategorized,general_inquiry,0.7,low,full,0,1
+78,Poruka,"Pozdrav,
+
+samo da javim da sam poslao dokumente ranije. Ako nešto treba, javite.
+
+Lp",uncategorized,general_inquiry,0.7,low,draft,0,1
+79,Poruka,"Pozdrav,
+
+samo da javim da sam poslao dokumente ranije. Ako nešto treba, javite.
+
+Lp",uncategorized,general_inquiry,0.7,low,full,0,1
+80,Poruka,"Pozdrav,
+
+samo da javim da sam poslao dokumente ranije. Ako nešto treba, javite.
+
+Lp",uncategorized,general_inquiry,0.7,low,draft,0,1
