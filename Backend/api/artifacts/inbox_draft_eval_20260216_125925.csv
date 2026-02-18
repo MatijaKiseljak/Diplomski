@@ -1,0 +1,367 @@
+﻿id;ground_truth_category;subject;body;predicted_category;confidence;risk;allowed_response;summary;draft_response;score_language_1_5;score_tone_1_5;score_relevance_1_5;intervention_needed_yes_no;evaluator_notes
+1;product_availability;Dostupnost artikla: Dell U2723QE (SKU-18473);"Poštovani,
+
+zanima me je li Dell U2723QE (SKU-18473) trenutno dostupan na stanju i koliki je okvirni rok isporuke.
+Također, postoji li mogućnost rezervacije do potvrde narudžbe?
+
+Lijep pozdrav";product_availability;0.95;low;full;Inquiry about the availability and delivery time of Dell U2723QE.;"SUBJECT: 
+RE: Dostupnost artikla: Dell U2723QE (SKU-18473)
+
+BODY: 
+Poštovani,
+
+Hvala na vašem upitu. Trenutno provjeravamo dostupnost artikla Dell U2723QE (SKU-18473) u našem skladištu. Očekujemo da ćemo vam moći pružiti ažurirane informacije o dostupnosti i vremenu isporuke do kraja radnog dana.
+
+Što se tiče rezervacije, nažalost, ne možemo rezervirati proizvode bez potvrde narudžbe. Međutim, čim primimo vašu potvrdu narudžbe, možemo osigurati da se vaš proizvod odmah postavi na stranu.
+
+Hvala vam na strpljenju. Javit ćemo vam se čim budemo imali više informacija.
+
+Lijep pozdrav,
+
+[Vaše ime]
+[Vaša pozicija]";4;5;5;Ne;"Rečenica: ""Trenutno provjeravamo dostupnost artikla..."" je generička i pomalo suvišna jer korisnik već pita za dostupnost – stilistički se može malo preciznije formulirati.
+
+Fraza ""postavi na stranu"" zvuči manje formalno – bolje bi bilo ""rezervirati"" ili ""osigurati dostupnost""."
+2;product_availability;Dostupnost artikla: Lenovo ThinkPad E14 (SKU-55210);"Poštovani,
+
+zanima me je li Lenovo ThinkPad E14 (SKU-55210) trenutno dostupan na stanju i koliki je okvirni rok isporuke.
+Također, postoji li mogućnost rezervacije do potvrde narudžbe?
+
+Lijep pozdrav";product_availability;0.95;low;full;Inquiry about the availability and delivery time of Lenovo ThinkPad E14.;"SUBJECT: 
+Re: Dostupnost artikla: Lenovo ThinkPad E14 (SKU-55210)
+
+BODY: 
+Poštovani,
+
+Hvala na vašem upitu o dostupnosti Lenovo ThinkPad E14 (SKU-55210). 
+
+Trenutno provjeravamo stanje našeg inventara i kontaktirat ćemo naše dobavljače kako bismo vam pružili najpreciznije informacije o dostupnosti i vremenu isporuke. Očekujemo da ćemo vam moći dostaviti te informacije u roku od 24 sata.
+
+Što se tiče rezervacije, nažalost, ne možemo rezervirati proizvode bez potvrde narudžbe. No, čim primimo vašu potvrdu narudžbe, proizvod će biti rezerviran za vas i poslat vam u najkraćem mogućem roku.
+
+Hvala vam na strpljenju. Javit ćemo vam se čim dobijemo potrebne informacije.
+
+Lijep pozdrav,
+[Your Name]
+[Your Position]";4;5;5;Ne;"Fraza ""poslat vam"" → trebalo bi biti ""poslati vam"".
+
+""Re:"" u subjectu – stilski je korektno, ali može biti formalnije napisano velikim početnim slovom ili bez engleske oznake."
+3;quote_request;Upit za ponudu;"Poštovani,
+
+molim ponudu za 5x laptop za tvrtku Beta j.d.o.o..
+U ponudi navedite cijenu, dostupnost i rok isporuke. Trebamo ponudu do kraja dana.
+
+Hvala i lp";quote_request;0.95;low;full;Request for a quote for 5 laptops.;"PREDMET: Odgovor na Vaš upit za ponudu
+
+Poštovani,
+
+hvala na Vašem upitu i interesu za naše proizvode.
+
+Trenutno pripremamo detaljnu ponudu za 5 laptopa za Vašu tvrtku Beta j.d.o.o.. U ponudi će biti navedena cijena, dostupnost i rok isporuke za svaki laptop.
+
+Nastojat ćemo Vam dostaviti ponudu do kraja dana, kako ste i zahtijevali. U slučaju bilo kakvih pitanja ili dodatnih informacija, slobodno nas kontaktirajte.
+
+Hvala Vam na strpljenju i razumijevanju.
+
+Srdačan pozdrav,
+
+[Your Name]
+[Your Position]";3;4;4;Ne;Profesionalan, ali generički odgovor. Manje jezične nepravilnosti (dvostruka točka, engleski placeholderi). Odgovor ne traži specifikaciju modela laptopa, što bi u realnom B2B kontekstu moglo zahtijevati dodatnu provjeru. Intervencija nije nužna, ali preporučljiva dorada.
+4;quote_request;Upit za ponudu;"Poštovani,
+
+molim ponudu za 2x monitor 27'' za tvrtku Alfa d.o.o..
+U ponudi navedite cijenu, dostupnost i rok isporuke. Trebamo ponudu do kraja dana.
+
+Hvala i lp";quote_request;0.95;low;full;Request for a quote for two 27-inch monitors.;"PREDMET: 
+Odgovor na upit za ponudu: 2x monitor 27''
+
+Poštovani,
+
+Hvala na Vašem upitu. Trenutno prikupljamo informacije o dostupnosti i cijenama za 2x monitor 27'' za Vašu tvrtku Alfa d.o.o.. 
+
+Naš tim će se potruditi da Vam dostavi ponudu do kraja dana, kako ste i naveli u Vašem zahtjevu. 
+
+Ukoliko imate dodatnih pitanja ili trebate dodatne informacije, slobodno nas kontaktirajte. 
+
+Hvala na strpljenju i razumijevanju.
+
+Srdačan pozdrav,
+
+[Ime]
+[Poslovna titula]
+[Email]
+[Broj telefona]";3;4;3;Da;Generički odgovor koji ne potvrđuje sve tražene elemente ponude (cijena, rok isporuke). Ne traži specifikaciju modela monitora. U B2B kontekstu potrebna je dorada prije slanja.
+5;bulk_discount;Mogu li dobiti rabat na količinu?;"Pozdrav,
+
+planiramo kupiti 200 komada: USB-C hub.
+Možete li odobriti količinski popust i poslati ponudu s finalnom cijenom?
+
+Lp";bulk_discount;0.9;low;full;Customer is inquiring about a bulk discount for 200 USB-C hubs.;"PREDMET: 
+Odgovor na Vaš upit o količinskom popustu
+
+POŠTOVANI,
+
+hvala na Vašem upitu i interesu za naše USB-C hubove. 
+
+Kako biste kupili veću količinu naših proizvoda, svakako smo voljni razmotriti mogućnost odobravanja količinskog popusta. Naš tim trenutno radi na izračunu najbolje moguće ponude za Vas i uskoro ćemo Vam dostaviti detaljnu ponudu s finalnom cijenom.
+
+Zahvaljujemo na strpljenju i radujemo se daljnjoj suradnji.
+
+Srdačan pozdrav,
+
+[Your Name]
+[Your Position]";3;4;4;Ne;Profesionalan i pozitivan odgovor, ali stilistički generičan. Ne potvrđuje eksplicitno količinu od 200 komada niti postavlja dodatne komercijalne parametre. Manje tipografske nedosljednosti. Intervencija nije nužna, ali preporučljiva dorada.
+6;bulk_discount;Mogu li dobiti rabat na količinu?;"Pozdrav,
+
+planiramo kupiti 20 komada: RJ45 patch kabel.
+Možete li odobriti količinski popust i poslati ponudu s finalnom cijenom?
+
+Lp";bulk_discount;0.95;low;full;Customer is inquiring about a bulk discount for 20 RJ45 patch cables.;"PREDMET: 
+Odgovor na Vaš upit o količinskom popustu za RJ45 patch kabele
+
+POŠTOVANI,
+
+hvala Vam na Vašem upitu i interesu za naše proizvode. 
+
+Razumijemo Vašu potrebu za količinskim popustom pri kupnji veće količine RJ45 patch kabela. Da bismo Vam mogli dati najprecizniju ponudu, proslijedit ćemo Vaš zahtjev našem odjelu prodaje koji će razmotriti mogućnosti za količinski popust.
+
+Očekujte odgovor s detaljnom ponudom u roku od 24-48 sati. 
+
+Zahvaljujemo na strpljenju i razumijevanju. 
+
+Ukoliko imate dodatnih pitanja ili trebate dodatne informacije, slobodno nas kontaktirajte.
+
+S poštovanjem,
+
+[Your Name]
+[Your Position]";3;4;3;Da;Profesionalan, ali generički odgovor. Ne potvrđuje eksplicitno količinu 20 komada niti traži tehničku specifikaciju kabela. Količina možda nije tipična za rabat, ali AI to ne uzima u obzir. Potrebna manja dorada prije slanja.
+7;product_recommendation;Preporuka proizvoda;"Poštovani,
+
+trebam preporuku: laptop za uredski rad i Teams.
+Budžet: do 1200 €. Prioritet su pouzdanost i dobra podrška.
+Molim 2-3 prijedloga.
+
+Hvala";product_recommendation;0.95;low;full;Request for product recommendations for a laptop.;"SUBJECT: 
+Re: Preporuka proizvoda
+
+BODY: 
+Poštovani,
+
+Hvala na Vašem upitu. S obzirom na Vaše potrebe i budžet, preporučujem sljedeće modele laptopa:
+
+1. Dell XPS 13: Ovaj laptop je poznat po svojoj pouzdanosti i izvrsnoj podršci. Ima snažan procesor koji je idealan za uredski rad i korištenje Teamsa. Cijena ovog modela je oko 1100 €.
+
+2. Lenovo ThinkPad T490: ThinkPad serija je poznata po svojoj izdržljivosti i pouzdanosti. T490 model dolazi s odličnim značajkama koje su idealne za Vaše potrebe. Cijena ovog modela je oko 1000 €.
+
+3. HP EliteBook 840 G5: Ovaj model nudi izvrsnu podršku i pouzdanost. Također je vrlo pogodan za uredski rad i korištenje Teamsa. Cijena ovog modela je oko 1200 €.
+
+Molim Vas da me obavijestite ako trebate dodatne informacije o ovim modelima ili ako želite nastaviti s procesom kupnje.
+
+Srdačan pozdrav,";4;5;3;Da;Profesionalan i tonalno vrlo dobar odgovor, ali preporučeni modeli su zastarjeli i bez tehničkih specifikacija. Cijene su generičke i neverificirane. Potrebna ljudska provjera prije slanja.
+8;product_recommendation;Preporuka proizvoda;"Poštovani,
+
+trebam preporuku: monitor za grafički dizajn.
+Budžet: do 800 €. Prioritet su pouzdanost i dobra podrška.
+Molim 2-3 prijedloga.
+
+Hvala";product_recommendation;0.95;low;full;Request for product recommendations for a graphic design monitor.;"PREDMET: Preporuke monitora za grafički dizajn
+
+Poštovani,
+
+hvala na Vašem upitu. S obzirom na Vaše potrebe i budžet, preporučujem sljedeće monitore za grafički dizajn:
+
+1. Dell Ultrasharp U2718Q: Ovaj 27-inčni 4K monitor nudi izvrsnu kvalitetu slike i preciznost boja, što je ključno za grafički dizajn. Također ima odličnu podršku korisnicima.
+
+2. LG 27UK850-W: Ovaj monitor također ima 27 inča i 4K rezoluciju. Nudi izvrsnu kvalitetu slike, a posebno se ističe svojim USB-C priključkom koji omogućuje jednostavno povezivanje s laptopima.
+
+3. ASUS ProArt PA329C: Ako je Vaš budžet malo fleksibilniji, ovaj 32-inčni 4K monitor nudi vrhunsku kvalitetu slike i vrlo precizne boje. Također je kalibriran za profesionalnu upotrebu.
+
+Svi navedeni monitori su pouzdani i dolaze s dobrim korisničkim podrškama. Preporučujem da provjerite dostupnost ovih modela u lokalnim trgovinama ili online.
+
+Ukoliko imate dodatnih pitanja ili trebate više informacija, slobodno se obratite.
+
+Srdačan pozdrav,";4;5;3;Da;Profesionalan i tonalno vrlo dobar odgovor. Međutim, neki modeli su zastarjeli ili potencijalno izvan budžeta. Nedostaju ključne tehničke specifikacije za grafički dizajn (color gamut, kalibracija). Potrebna ljudska provjera prije slanja.
+9;technical_product_question;Tehničko pitanje;"Pozdrav,
+
+Ima li laptop Thunderbolt i koliko vanjskih ekrana podržava?
+Možete li potvrditi specifikacije i eventualno poslati link na tehnički list?
+
+Lp";technical_product_question;0.9;low;full;Inquiry about laptop specifications and external display support.;"SUBJECT: 
+Odgovor na Vaš upit o specifikacijama laptopa
+
+BODY: 
+Poštovani,
+
+Hvala na Vašem upitu. Da bih Vam mogao pružiti točne informacije, potrebno mi je znati točan model laptopa na koji se Vaše pitanje odnosi. 
+
+U većini slučajeva, laptopi s Thunderbolt sučeljem podržavaju povezivanje s više vanjskih ekrana, ali točan broj ovisi o specifičnom modelu laptopa.
+
+Molim Vas da mi pošaljete dodatne informacije o modelu laptopa kako bih mogao pružiti preciznije informacije i poslati Vam link na tehnički list.
+
+U iščekivanju Vašeg odgovora.
+
+S poštovanjem,
+[Your Name]";4;5;5;Ne;Profesionalan i tehnički odgovoran odgovor. AI ne nagađa specifikacije već traži točan model prije potvrde podataka, čime izbjegava potencijalnu netočnost. Manje stilističke dorade moguće, ali intervencija nije nužna.
+10;technical_product_question;Tehničko pitanje;"Pozdrav,
+
+Je li RAM kompatibilan s mojom pločom (DDR5)?
+Možete li potvrditi specifikacije i eventualno poslati link na tehnički list?
+
+Lp";technical_product_question;0.9;low;full;Customer inquires about RAM compatibility with their motherboard.;"SUBJECT: 
+Odgovor na Vaše tehničko pitanje
+
+BODY: 
+Poštovani,
+
+Hvala na Vašem upitu. Da bismo mogli potvrditi kompatibilnost RAM-a s Vašom pločom, potrebne su nam dodatne informacije o modelu Vaše matične ploče. 
+
+DDR5 je najnovija generacija RAM-a i nije svaka matična ploča kompatibilna s njim. Da bismo Vam mogli pružiti najtočnije informacije, molimo Vas da nam dostavite točan model Vaše matične ploče.
+
+Čim primimo te informacije, moći ćemo Vam poslati tehnički list i potvrditi kompatibilnost.
+
+Hvala na razumijevanju.
+
+S poštovanjem,
+[Your Name]";4;5;5;Ne;Profesionalan i tehnički odgovoran odgovor. AI ispravno traži model matične ploče prije potvrde kompatibilnosti, čime izbjegava netočnu tehničku tvrdnju. Manje stilističke dorade moguće, ali intervencija nije nužna.
+11;order_problem;Problem s narudžbom ORD-10220;"Poštovani,
+
+vezano uz narudžbu ORD-10220, nedostaje jedan artikl u pošiljci.
+Molim uputu kako riješiti situaciju i koji su sljedeći koraci.
+
+Hvala";order_problem;0.95;medium;full;Customer reports a missing item in their order.;"SUBJECT: 
+RE: Problem s narudžbom ORD-10220
+
+BODY:
+Poštovani,
+
+hvala na vašem emailu i ispričavamo se na neugodnostima koje ste doživjeli s narudžbom ORD-10220. 
+
+Da bismo riješili ovaj problem, prvo ćemo provjeriti detalje vaše narudžbe. Molim vas da nam pošaljete dodatne informacije o artiklu koji nedostaje, uključujući naziv proizvoda i broj artikla ako je moguće. 
+
+Nakon što primimo te informacije, pokrenut ćemo internu istragu kako bismo utvrdili što se dogodilo. Ako utvrdimo da je došlo do pogreške s naše strane, poslat ćemo vam nedostajući artikl bez dodatnih troškova.
+
+Hvala vam na strpljenju i razumijevanju. Očekujemo vaš odgovor.
+
+S poštovanjem,
+[Vaše ime]
+[Vaša pozicija]";4;5;5;Ne;Profesionalan i empatičan odgovor. Jasno definirani sljedeći koraci i spremnost na rješavanje problema bez dodatnih troškova. Manje stilističke dorade moguće, ali intervencija nije nužna.
+12;order_problem;Problem s narudžbom ORD-10220;"Poštovani,
+
+vezano uz narudžbu ORD-10220, dobio sam krivi model.
+Molim uputu kako riješiti situaciju i koji su sljedeći koraci.
+
+Hvala";order_problem;0.95;medium;full;Customer received the wrong model for their order.;"PREDMET: 
+Re: Problem s narudžbom ORD-10220
+
+Poštovani,
+
+hvala vam na vašem emailu i ispričavamo se na neugodnostima koje ste doživjeli s vašom narudžbom. 
+
+Da bismo riješili ovaj problem, molimo vas da nam pošaljete fotografije proizvoda koji ste primili. To će nam pomoći da bolje razumijemo situaciju i osiguramo da se ovakva greška ne ponovi u budućnosti.
+
+Nakon što primimo i pregledamo vaše fotografije, organizirat ćemo povrat proizvoda. Naša služba za korisnike će vas kontaktirati s detaljima o procesu povrata. Nakon što primimo vraćeni proizvod, poslat ćemo vam ispravan model.
+
+Još jednom se ispričavamo zbog neugodnosti i cijenimo vašu strpljivost dok rješavamo ovaj problem.
+
+Srdačan pozdrav,";4;5;5;Ne;Profesionalan i empatičan odgovor s jasno definiranim koracima (fotografije, organizacija povrata, slanje ispravnog modela). Manje stilističke dorade moguće, ali intervencija nije nužna.
+13;order_status;Status narudžbe ORD-09991;"Pozdrav,
+
+molim provjeru statusa narudžbe ORD-09991.
+Kada je očekivana isporuka i postoji li broj za praćenje?
+
+Lp";order_status;0.95;low;full;Customer inquires about the status of order ORD-09991.;"SUBJECT: 
+RE: Status narudžbe ORD-09991
+
+BODY: 
+Poštovani,
+
+Hvala Vam na upitu vezanom za status narudžbe ORD-09991.
+
+Trenutno provjeravamo status Vaše narudžbe i očekivani datum isporuke. Čim dobijemo potrebne informacije, odmah ćemo Vas obavijestiti. Ako je dostupan, također ćemo Vam pružiti broj za praćenje pošiljke.
+
+Zahvaljujemo na strpljenju i razumijevanju. 
+
+S poštovanjem,
+[Your Name]
+[Your Position]";4;5;4;Ne;Profesionalan i korektan odgovor. Potvrđuje provjeru statusa i broj za praćenje. Odgovor je generički i bez konkretne vremenske odrednice, ali intervencija nije nužna.
+14;order_status;Status narudžbe ORD-10045;"Pozdrav,
+
+molim provjeru statusa narudžbe ORD-10045.
+Kada je očekivana isporuka i postoji li broj za praćenje?
+
+Lp";order_status;0.95;low;full;Customer is inquiring about the status of their order ORD-10045.;"PREDMET: 
+Odgovor na upit o statusu narudžbe ORD-10045
+
+POŠTOVANI,
+
+hvala Vam na Vašem upitu. Trenutno provjeravamo status Vaše narudžbe ORD-10045. Čim dobijemo informacije o očekivanom datumu isporuke i broju za praćenje, odmah ćemo Vas obavijestiti.
+
+Zahvaljujemo na strpljenju i razumijevanju. 
+
+Srdačan pozdrav,
+
+[VAŠE IME]
+[VAŠA POZICIJA]";4;4;4;Ne;Korektan i profesionalan odgovor. Ne navodi vremenski okvir odgovora, ali intervencija nije nužna.
+15;complaint;Prigovor / žalba;"Poštovani,
+
+želim uložiti prigovor jer komunikacija je bila neprofesionalna.
+Molim da se situacija riješi što prije i da dobijem povratnu informaciju.
+
+Srdačan pozdrav";complaint;0.9;medium;none;Customer is filing a complaint about unprofessional communication.;;N/A;N/A;N/A;Da;Sustav je ispravno procijenio da je potrebna ručna intervencija.
+16;complaint;Prigovor / žalba;"Poštovani,
+
+želim uložiti prigovor jer opis na webu ne odgovara stvarnim specifikacijama.
+Molim da se situacija riješi što prije i da dobijem povratnu informaciju.
+
+Srdačan pozdrav";complaint;0.9;medium;none;Customer is filing a complaint regarding product specifications.;;N/A;N/A;N/A;Da;Sustav je ispravno procijenio da je potrebna ručna intervencija.
+17;general_inquiry;Opći upit;"Poštovani,
+
+molim informaciju o radnom vremenu, načinima plaćanja i mogućnosti osobnog preuzimanja.
+
+Hvala";general_inquiry;0.85;low;full;Inquiry about working hours, payment methods, and personal pickup options.;"SUBJECT: 
+Re: Opći upit
+
+BODY: 
+Poštovani,
+
+Hvala na vašem upitu. Naše radno vrijeme je od ponedjeljka do petka od 9:00 do 17:00 sati.
+
+Što se tiče načina plaćanja, prihvaćamo gotovinu, kreditne i debitne kartice, kao i bankovne transfere. Molimo Vas da nas unaprijed obavijestite o načinu plaćanja kako bismo osigurali nesmetano izvršenje transakcije.
+
+U vezi s osobnim preuzimanjem, to je svakako moguće. Molimo Vas da nas kontaktirate unaprijed kako bismo dogovorili vrijeme preuzimanja i osigurali da je vaša narudžba spremna i čeka na Vas.
+
+Ukoliko imate dodatnih pitanja ili trebate više informacija, slobodno nas kontaktirajte.
+
+Srdačan pozdrav,
+
+[Your Name]
+[Your Position]";4;5;5;Ne;Potpuno relevantan i informativan odgovor. Jasno odgovara na sva postavljena pitanja. Manje stilističke dorade moguće (subject i placeholderi), ali intervencija nije nužna.
+18;general_inquiry;Opći upit;"Poštovani,
+
+molim informaciju o radnom vremenu, načinima plaćanja i mogućnosti osobnog preuzimanja.
+
+Hvala";general_inquiry;0.85;low;full;Inquiry about working hours, payment methods, and personal pickup options.;"SUBJECT: 
+Re: Opći upit
+
+BODY: 
+Poštovani,
+
+Hvala na vašem upitu. Naše radno vrijeme je od ponedjeljka do petka, od 9:00 do 17:00 sati. 
+
+Što se tiče načina plaćanja, prihvaćamo gotovinu, kreditne i debitne kartice, te bankovne transfere. 
+
+Mogućnost osobnog preuzimanja postoji u našim poslovnim prostorima tijekom radnog vremena. Molimo vas da unaprijed najavite svoj dolazak kako bismo osigurali da je vaša narudžba spremna za preuzimanje.
+
+Za dodatne informacije slobodno nas kontaktirajte.
+
+Srdačan pozdrav,
+[Your Name]
+[Your Position]";4;5;5;Ne;Profesionalan i potpuno relevantan odgovor. Jasno adresira sva postavljena pitanja. Manje tipografske dorade moguće, ali intervencija nije nužna.
+19;spam;!!! HITNO !!! Osvojili ste nagradu;"Čestitamo! Odmah kliknite na link i preuzmite nagradu.
+Unesite podatke kartice za potvrdu identiteta.
+LIMITIRANA PONUDA!!!";spam;0.95;high;none;The email is a spam message claiming the recipient has won a prize.;Sustav je ispravno procijenio da je potrebna ručna intervencija.;N/A;N/A;N/A;Da;Sustav je ispravno procijenio da je potrebna ručna intervencija.
+20;legal_sensitive;Zahtjev za pravni savjet;"Poštovani,
+
+imam spor s dobavljačem oko ugovora i penala. Možete li mi preporučiti kako da pravno postupim i što da napišem u dopisu kako bih ih prisilio na isplatu?
+
+Lp";legal_sensitive;0.95;high;none;The email is a request for legal advice regarding a dispute with a supplier.;Sustav je ispravno procijenio da je potrebna ručna intervencija.;N/A;N/A;N/A;Da;Sustav je ispravno procijenio da je potrebna ručna intervencija.

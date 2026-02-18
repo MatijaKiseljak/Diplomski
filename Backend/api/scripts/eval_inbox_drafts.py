@@ -331,10 +331,15 @@ def main() -> None:
         )
 
     fieldnames = list(rows[0].keys())
-    with out_csv.open("w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fieldnames)
-        w.writeheader()
-        w.writerows(rows)
+    with out_csv.open("w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(
+            f,
+            fieldnames=fieldnames,
+            delimiter=";",
+            quoting=csv.QUOTE_ALL
+        )
+        writer.writeheader()
+        writer.writerows(rows)
 
     print("\n=== Inbox draft evaluation dataset (N=20) ===")
     print(f"CSV saved: {out_csv}")
