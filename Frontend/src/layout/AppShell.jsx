@@ -5,72 +5,43 @@ import { Link, useLocation, Outlet } from "react-router-dom";
 
 /**
  * AppShell = layout wrapper.
- * Lijevo: sidebar (folderi/statusi)
+ * Lijevo: sidebar (moduli + statusi)
  * Desno: <Outlet /> (trenutna stranica / ruta)
  */
 export default function AppShell() {
-  /**
-   * useLocation() vraća objekt lokacije.
-   * - location.pathname: npr. "/emails" ili "/emails/16"
-   * - location.search: npr. "?status=in_progress&ai=order_status"
-   */
   const location = useLocation();
-
-  /**
-   * Parsiranje query stringa (npr. status, folder, ai...)
-   */
   const params = new URLSearchParams(location.search);
 
-  /**
-   * Iz query stringa čitamo parametre koje koristimo u sidebaru.
-   * - status: new | in_progress | done | spam
-   * - folder: drafts | sent
-   *
-   * Napomena: backend status za "zatvoreno" je DONE (ne "closed").
-   */
+  // Query params za Inbox listu
   const status = (params.get("status") || "").toLowerCase();
   const folder = (params.get("folder") || "").toLowerCase();
 
-  /**
-   * Helper za className sidebar linkova.
-   */
+  // Helper za className sidebar linkova
   const itemClass = (isActive) => `sidebarItem${isActive ? " active" : ""}`;
 
-  /**
-   * Sidebar "active" logika za email vrijedi samo kad smo na listi "/emails".
-   * Ako si na "/emails/16", ne želimo da sidebar stavke budu aktivne
-   * (osim ako kasnije ne odlučiš drugačije).
-   */
+  // Inbox "active" logika vrijedi samo kad smo na listi "/emails"
   const onEmailList = location.pathname === "/emails";
 
-  /**
-   * Marketing route
-   */
-  const onMarketing = location.pathname === "/marketing";
+  // Marketing / Analytics aktivna stanja (allow sub-routes)
+  const onMarketing = location.pathname.startsWith("/marketing");
+  const onAnalytics = location.pathname.startsWith("/analytics");
 
-  /**
-   * Default Inbox ponašanje:
-   * Ako smo na "/emails" i nema ni status ni folder u URL-u,
-   * tretiramo kao Inbox (New).
-   */
+  // Default Inbox ponašanje: /emails bez parametara = New
   const isDefaultInbox = onEmailList && !status && !folder;
 
-  /**
-   * Aktivna stanja stavki.
-   * Folder ima prednost nad statusom (ako je folder postavljen, status ignoriramo).
-   */
-  const inboxActive =
+  // Aktivna stanja stavki (folder ima prednost nad statusom)
+  const inboxNewActive =
     onEmailList && !folder && (status === "new" || isDefaultInbox);
 
-  const inProgressActive = onEmailList && !folder && status === "in_progress";
+  const inboxInProgressActive = onEmailList && !folder && status === "in_progress";
 
   // Zatvoreno = DONE (backend)
-  const doneActive = onEmailList && !folder && status === "done";
+  const inboxClosedActive = onEmailList && !folder && status === "done";
 
-  const spamActive = onEmailList && !folder && status === "spam";
+  const inboxSpamActive = onEmailList && !folder && status === "spam";
 
-  const draftsActive = onEmailList && folder === "drafts";
-  const sentActive = onEmailList && folder === "sent";
+  const inboxDraftsActive = onEmailList && folder === "drafts";
+  const inboxSentActive = onEmailList && folder === "sent";
 
   return (
     <div className="appShell">
@@ -79,45 +50,64 @@ export default function AppShell() {
         <div className="sidebarTitle">AI Mail Assistant</div>
 
         <nav className="sidebarNav">
-          {/* Inbox = status=new (ili default kad nema parametara) */}
-          <Link to="/emails?status=new" className={itemClass(inboxActive)}>
-            Inbox (New)
+          {/* INBOX */}
+          <div className="sidebarSectionTitle">Inbox</div>
+
+          <Link to="/emails?status=new" className={itemClass(inboxNewActive)}>
+            New
           </Link>
 
-          {/* In progress = status=in_progress */}
           <Link
             to="/emails?status=in_progress"
-            className={itemClass(inProgressActive)}
+            className={itemClass(inboxInProgressActive)}
           >
             In progress
           </Link>
 
-          {/* Closed = status=done (backend) */}
-          <Link to="/emails?status=done" className={itemClass(doneActive)}>
+          <Link to="/emails?status=done" className={itemClass(inboxClosedActive)}>
             Closed
           </Link>
 
-          {/* Spam = status=spam */}
-          <Link to="/emails?status=spam" className={itemClass(spamActive)}>
+          <Link to="/emails?status=spam" className={itemClass(inboxSpamActive)}>
             Spam
           </Link>
 
-          {/* Drafts (folder) -> InboxPage fetcha /emails?has_draft=1 */}
-          <Link to="/emails?folder=drafts" className={itemClass(draftsActive)}>
+          <Link to="/emails?folder=drafts" className={itemClass(inboxDraftsActive)}>
             Drafts
           </Link>
 
-          {/* Sent (folder) - još nema backend endpoint/filter (za kasnije) */}
-          <Link to="/emails?folder=sent" className={itemClass(sentActive)}>
+          <Link to="/emails?folder=sent" className={itemClass(inboxSentActive)}>
             Sent
           </Link>
 
-          {/* Divider (opcionalno, ako ti CSS nema ništa specijalno, ovo je safe) */}
-          <div style={{ margin: "12px 0", borderTop: "1px solid rgba(255,255,255,0.08)" }} />
+          {/* Divider */}
+          <div
+            style={{
+              margin: "12px 0",
+              borderTop: "1px solid rgba(255,255,255,0.08)",
+            }}
+          />
 
-          {/* Marketing */}
+          {/* MARKETING */}
+          <div className="sidebarSectionTitle">Marketing</div>
+
           <Link to="/marketing" className={itemClass(onMarketing)}>
-            Marketing
+            Overview
+          </Link>
+
+          {/* Divider */}
+          <div
+            style={{
+              margin: "12px 0",
+              borderTop: "1px solid rgba(255,255,255,0.08)",
+            }}
+          />
+
+          {/* ANALYTICS */}
+          <div className="sidebarSectionTitle">Analytics</div>
+
+          <Link to="/analytics" className={itemClass(onAnalytics)}>
+            Overview
           </Link>
         </nav>
       </aside>

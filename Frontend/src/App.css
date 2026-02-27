@@ -2,90 +2,83 @@
    0) ROOT / VITE DEFAULT (prilagođeno za app layout)
    ========================================================= */
 
-/* #root je glavni container u koji React rendera cijelu aplikaciju.
-   U Vite templateu #root često ima max-width i centriranje.
-   To nam smeta jer gradimo layout (sidebar + main) preko cijele širine. */
 #root {
-  width: 100%;          /* aplikacija zauzima punu širinu prozora */
-  max-width: none;      /* makni default ograničenje širine (npr. 1280px) */
-  margin: 0;            /* makni auto-centering */
-  padding: 0;           /* makni default padding */
-  text-align: left;     /* makni centriranje teksta */
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
 }
 
-/* Ovaj dio je iz Vite templatea (logo animacija).
-   Može ostati – ne smeta, ali realno ćeš ga kasnije obrisati kad ne budeš koristio logo. */
+/* Vite template ostaci (može ostati) */
 .logo {
   height: 6em;
   padding: 1.5em;
-  will-change: filter;          /* browseru kaže da se filter često mijenja */
-  transition: filter 300ms;     /* animacija hover efekta */
+  will-change: filter;
+  transition: filter 300ms;
 }
 .logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa); /* “glow” efekt */
+  filter: drop-shadow(0 0 2em rgba(100, 108, 255, 0.66));
 }
 .logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa); /* drugi glow za react logo */
+  filter: drop-shadow(0 0 2em rgba(97, 218, 251, 0.66));
 }
-
-/* Keyframes za okretanje loga */
 @keyframes logo-spin {
-  from {
-    transform: rotate(0deg);    /* početni položaj */
-  }
-  to {
-    transform: rotate(360deg);  /* puni krug */
-  }
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
-
-/* Prefer-reduced-motion: poštuj postavke korisnika.
-   Ako korisnik nema “reduced motion”, logo se može vrtiti. */
 @media (prefers-reduced-motion: no-preference) {
   a:nth-of-type(2) .logo {
     animation: logo-spin infinite 20s linear;
   }
 }
-
-/* Ostaci iz templatea (ne smeta). */
-.card {
-  padding: 2em;
-}
-.read-the-docs {
-  color: #888;
-}
+.card { padding: 2em; }
+.read-the-docs { color: #888; }
 
 
 /* =========================================================
-   1) GLOBAL RESET / OSNOVE
+   1) GLOBAL RESET / OSNOVE (DARK THEME)
    ========================================================= */
 
-/* Osnovni “reset” da layout bude predvidljiv:
-   box-sizing: border-box znači da padding + border ulaze u width/height. */
-* {
-  box-sizing: border-box;
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+:root {
+  /* Core dark palette */
+  --bg: #0b1220;          /* app background */
+  --panel: #0f172a;       /* main panel */
+  --card: #111c33;        /* cards / rows */
+  --card2: #0f1a30;       /* subtle alt surface */
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.12);
+
+  --text: rgba(255,255,255,0.92);
+  --muted: rgba(255,255,255,0.70);
+  --muted2: rgba(255,255,255,0.55);
+
+  --hover: rgba(255,255,255,0.06);
+
+  /* Accent */
+  --accent: #2563eb;
+  --accent2: rgba(37,99,235,0.25);
+
+  /* Inputs */
+  --input-bg: rgba(255,255,255,0.04);
+  --input-border: rgba(255,255,255,0.12);
 }
 
-/* Visine za full-screen layout: omogućuju da grid/flex layout raste do dna. */
-html,
-body,
-#root {
-  height: 100%;
-}
-
-/* U Vite templateu body često bude flex + centriranje.
-   Mi to ne želimo, jer app ima sidebar + main, pa body mora biti normalan flow. */
 body {
-  margin: 0; /* makni default margin */
-  display: block; /* eksplicitno: nije flex */
-  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; /* moderan font */
-  color: #111; /* default boja teksta */
-  background: #fff; /* default pozadina (svijetla) */
+  margin: 0;
+  display: block;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background: var(--bg);
 }
 
-/* Linkovi: da izgledaju kao dio UI-a, a ne default plavi linkovi. */
 a {
-  color: inherit;          /* ne plavi */
-  text-decoration: none;   /* bez underline */
+  color: inherit;
+  text-decoration: none;
 }
 
 
@@ -93,188 +86,173 @@ a {
    2) APP LAYOUT (SIDEBAR + MAIN)
    ========================================================= */
 
-/* AppShell je wrapper koji drži cijeli layout u 2 kolone:
-   lijevo sidebar, desno glavni sadržaj. */
 .appShell {
-  min-height: 100vh;                 /* puni ekran po visini */
-  display: grid;                     /* grid je najjednostavniji za 2 kolone */
-  grid-template-columns: 260px 1fr;  /* sidebar fiksno 260px, ostatak ide main */
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  background: var(--bg);
 }
 
-/* Sidebar: lijevi stupac s navigacijom */
+/* Sidebar */
 .sidebar {
-  padding: 20px;                     /* unutarnji razmak */
-  border-right: 1px solid #e5e5e5;   /* vizualna linija između sidebar/main */
-  background: #fafafa;               /* blago siva pozadina */
+  padding: 18px 16px;
+  border-right: 1px solid var(--border);
+  background: #0a1020;
 }
 
-/* Main content: desni stupac gdje renderaš stranice (Inbox, detail itd.) */
+/* Main content */
 .mainContent {
-  padding: 28px;                     /* “page padding” */
-  /* Bonus: ako želiš da kartice više “iskoče”, možeš kasnije staviti:
-     background: #f6f7f9;
-  */
+  padding: 26px;
+  background: var(--bg);
 }
 
 
 /* =========================================================
-   3) SIDEBAR UI (naslov + nav stavke)
+   3) SIDEBAR UI
    ========================================================= */
 
-/* Naslov sidebar-a “AI Mail Assistant” */
 .sidebarTitle {
-  font-weight: 700;
-  font-size: 16px;
-  margin-bottom: 14px; /* razmak do navigacije */
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+  margin-bottom: 14px;
+  opacity: 0.95;
 }
 
-/* Navigacija: vertikalni stack */
 .sidebarNav {
-  display: flex;           /* flex olakšava vertikalni raspored */
-  flex-direction: column;  /* stavke jedna ispod druge */
-  gap: 8px;                /* razmak između stavki */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-/* Svaka stavka u sidebaru izgleda kao “button/link” */
+.sidebarSectionTitle {
+  margin-top: 10px;
+  margin-bottom: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted2);
+}
+
 .sidebarItem {
-  display: block;               /* cijeli red je klikabilan */
-  padding: 10px 12px;           /* unutarnji razmak */
-  border-radius: 10px;          /* zaobljeni rubovi */
-  border: 1px solid transparent;/* da hover ne “skače” kad se pojavi border */
+  display: block;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  color: var(--muted);
 }
 
-/* Hover efekt: da korisnik vidi interakciju */
 .sidebarItem:hover {
-  background: #f4f4f4;
-  border-color: #e5e5e5;
+  background: var(--hover);
+  border-color: var(--border);
+  color: var(--text);
 }
 
-/* Aktivna stavka (trenutna ruta/sekcija) */
+/* Active item: “pill” accent */
 .sidebarItem.active {
-  background: #ededed;
-  border-color: #e0e0e0;
+  background: var(--accent2);
+  border-color: rgba(37,99,235,0.35);
+  color: var(--text);
 }
 
 
 /* =========================================================
-   4) SHARED BUTTONS (BITNO: rješava "crne gumbe" nakon pulla)
+   4) SHARED BUTTONS / INPUTS (DARK)
    ========================================================= */
 
-/* U nekim Vite templateima postoji globalni stil:
-   button { background: #1a1a1a; color: #fff; }
-   Ako koristiš className="btn" (Nazad, Generate AI, Spremi draft...),
-   a .btn nije definiran -> gumbi izgledaju crno.
-   Ova klasa osigurava konzistentan izgled. */
-.btn {
+.btn,
+.filtersToggleBtn,
+.clearFiltersBtn {
   height: 42px;
   padding: 0 12px;
   border-radius: 12px;
-  border: 1px solid #e6e6e6;
-  background: #fff;
-  color: #111;
+  border: 1px solid var(--input-border);
+  background: var(--input-bg);
+  color: var(--text);
   cursor: pointer;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-.btn:hover {
-  background: #f7f7f7;
-  border-color: #dedede;
+.btn:hover,
+.filtersToggleBtn:hover,
+.clearFiltersBtn:hover {
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.16);
 }
 
-.btn:disabled {
+.btn:disabled,
+.filtersToggleBtn:disabled,
+.clearFiltersBtn:disabled {
   opacity: 0.55;
   cursor: not-allowed;
 }
 
+.searchInput,
+.sortSelect,
+.filterSelect,
+.filterInput {
+  height: 42px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--input-border);
+  outline: none;
+  background: var(--input-bg);
+  color: var(--text);
+}
+
+.searchInput::placeholder,
+.filterInput::placeholder {
+  color: rgba(255,255,255,0.40);
+}
+
 
 /* =========================================================
-   5) INBOX PAGE (header: title + search + sort + buttons)
+   5) INBOX PAGE (header)
    ========================================================= */
 
-/* Wrapper za Inbox stranicu (header + lista) */
 .inboxPage {
-  display: flex;          /* vertikalni stack */
-  flex-direction: column; /* elementi idu jedan ispod drugog */
-  gap: 16px;              /* razmak između headera i liste */
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
-/* Header: lijevo (naslov), desno (search+sort+gumbi) */
 .pageHeader {
-  display: flex;                   /* lijevo i desno u istom redu */
-  align-items: center;             /* vertikalno poravnanje */
-  justify-content: space-between;  /* razmakne lijevo i desno na krajeve */
-  gap: 16px;                       /* ako se suzi ekran, da ima prostora */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-/* Lijevi dio: naslov */
 .headerLeft {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-/* Glavni naslov “Inbox” */
 .pageTitle {
-  margin: 0;           /* makni default margin od h1 */
+  margin: 0;
   font-size: 32px;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: 0.2px;
 }
 
-/* Desni dio: search input + sort + filter/clear */
 .headerRight {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-/* Search input */
 .searchInput {
-  width: 360px;       /* “normalna” širina na desktopu */
-  max-width: 45vw;    /* da na manjim ekranima ne pukne */
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid #e6e6e6;
-  outline: none;      /* makni default plavi outline */
-  height: 42px;       /* poravnaj visinu s button/select kontrolama */
-  background: #fff;
+  width: 360px;
+  max-width: 45vw;
 }
-
-/* Sort select u headeru */
-.sortSelect {
-  height: 42px;
-  padding: 0 12px;
-  border-radius: 12px;
-  border: 1px solid #e6e6e6;
-  background: #fff;
-}
-
-/* Gumbi u headeru (Filters, Clear) */
-.filtersToggleBtn,
-.clearFiltersBtn {
-  height: 42px;
-  padding: 0 12px;
-  border-radius: 12px;
-  border: 1px solid #e6e6e6;
-  background: #fff;
-  cursor: pointer;
-  font-weight: 600;
-}
-
-.filtersToggleBtn:hover,
-.clearFiltersBtn:hover {
-  background: #f7f7f7;
-  border-color: #dedede;
-}
-
-/* Ako želiš, možeš i ove gumbe prebaciti na .btn u Reactu
-   pa onda obrisati ovaj block. */
 
 
 /* =========================================================
-   5B) INBOX FILTERS (chip bar + advanced panel)
+   5B) INBOX FILTERS
    ========================================================= */
 
-/* Filter bar s chipovima iznad liste */
 .filterBar {
   display: flex;
   align-items: center;
@@ -282,12 +260,11 @@ a {
   gap: 12px;
 
   padding: 10px 12px;
-  border: 1px solid #e6e6e6;
-  border-radius: 12px;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
 }
 
-/* Container za chipove */
 .filterChips {
   display: flex;
   align-items: center;
@@ -295,7 +272,6 @@ a {
   flex-wrap: wrap;
 }
 
-/* Chip kao mali button */
 .filterChip {
   display: inline-flex;
   align-items: center;
@@ -303,36 +279,35 @@ a {
 
   padding: 6px 10px;
   border-radius: 999px;
-  border: 1px solid #e6e6e6;
-  background: #f7f7f7;
+  border: 1px solid var(--border2);
+  background: rgba(255,255,255,0.04);
   cursor: pointer;
 }
 
 .filterChip:hover {
-  background: #f4f4f4;
-  border-color: #dedede;
+  background: rgba(255,255,255,0.07);
+  border-color: rgba(255,255,255,0.16);
 }
 
 .filterChipText {
   font-size: 12px;
-  font-weight: 700;
-  color: #333;
-  letter-spacing: 0.02em;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .filterChipX {
   font-size: 12px;
-  font-weight: 700;
-  color: #666;
+  font-weight: 800;
+  color: var(--muted);
 }
 
-/* Advanced filters panel (expand/collapse) */
 .filtersPanel {
   padding: 12px;
-  border: 1px solid #e6e6e6;
-  border-radius: 12px;
-  background: #fafafa;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.02);
 }
 
 .filtersRow {
@@ -349,114 +324,80 @@ a {
 }
 
 .filterLabel {
-  font-size: 12px;
-  font-weight: 700;
-  color: #666;
-}
-
-/* Select i input u filter panelu */
-.filterSelect,
-.filterInput {
-  padding: 10px 12px;
-  border-radius: 12px;
-  border: 1px solid #e6e6e6;
-  outline: none;
-  background: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted2);
 }
 
 
 /* =========================================================
-   6) INBOX LISTA MAILOVA (card rows + badgeovi)
+   6) INBOX LISTA MAILOVA (dark cards)
    ========================================================= */
 
-/* Lista mailova: vertikalni stack redova */
 .mailList {
   display: flex;
   flex-direction: column;
-  gap: 10px; /* razmak između svakog maila */
+  gap: 10px;
 }
 
-/* Link koji wrapa cijeli red: da ne izgleda kao “plavi link” */
 .mailRowLink {
-  display: block;        /* cijeli red klikabilan */
-  color: inherit;        /* bez promjene boje */
-  text-decoration: none; /* bez underline */
+  display: block;
+  color: inherit;
+  text-decoration: none;
 }
 
-/* Jedan red maila: “card” */
 .mailRow {
-  display: flex;               /* lijevi info i desni badgeovi u jednom redu */
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding: 14px 14px;
-  border: 1px solid #e6e6e6;
-  border-radius: 12px;
-  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: rgba(255,255,255,0.03);
 }
 
-/* Hover feedback */
 .mailRow:hover {
-  background: #fafafa;
-  border-color: #dedede;
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.12);
 }
 
-/* Lijevi dio reda (subject + meta) */
 .mailMain {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  min-width: 0; /* bitno ako kasnije radiš truncate */
+  min-width: 0;
 }
 
-/* Subject (naslov maila) */
 .mailSubject {
-  font-weight: 700;
-  color: #111;
+  font-weight: 800;
+  color: var(--text);
 }
 
-/* Meta red (npr. Poslao: …) */
 .mailMeta {
   font-size: 13px;
-  color: #666;
+  color: var(--muted);
 }
 
-/* Sender naglašen malo jače */
 .mailSender {
-  color: #333;
-  font-weight: 600;
+  color: rgba(255,255,255,0.82);
+  font-weight: 700;
 }
 
-/* Desni dio (badgeovi) */
 .mailSide {
   display: flex;
   gap: 8px;
-  flex-shrink: 0; /* da badgeovi ne budu “zgurani” */
-}
-
-/* Badge za status/priority */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 6px 10px;
-  border-radius: 999px; /* pill */
-  font-size: 12px;
-  font-weight: 700;
-  border: 1px solid #e6e6e6;
-  background: #f7f7f7;
-  color: #333;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+  flex-shrink: 0;
 }
 
 
 /* =========================================================
-   7) EMAIL DETAIL PAGE (premium layout)
+   7) EMAIL DETAIL PAGE (dark)
    ========================================================= */
 
-.contentWrap {
-  max-width: 920px;  /* sprječava preširok sadržaj na velikim ekranima */
-}
+.contentWrap { max-width: 920px; }
 
 .detailHeader {
   display: flex;
@@ -476,19 +417,15 @@ a {
   margin-bottom: 12px;
 }
 
-.errorText {
-  color: crimson;
-}
+.errorText { color: #ff7b7b; }
 
-/* Detail "card" */
 .detailCard {
-  background: #fff;
-  border: 1px solid #e6e6e6;
-  border-radius: 12px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: 14px;
   padding: 16px 18px;
 }
 
-/* Meta grid: label/value u 2 kolone */
 .metaGrid {
   display: grid;
   grid-template-columns: 140px 1fr;
@@ -497,184 +434,153 @@ a {
 }
 
 .metaLabel {
-  font-weight: 700;
-  color: rgba(0, 0, 0, 0.65);
+  font-weight: 800;
+  color: var(--muted2);
 }
 
-.metaValue {
-  color: #111;
-}
+.metaValue { color: var(--text); }
 
-/* Sekcije Tekst/Odgovor */
-.mailSection {
-  margin-top: 16px;
-}
+.mailSection { margin-top: 16px; }
 
 .mailSectionTitle {
-  font-weight: 800;
+  font-weight: 900;
   margin-bottom: 8px;
+  letter-spacing: 0.2px;
 }
 
-/* Box za body/response */
 .mailBox {
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 12px;
   padding: 12px;
-  background: rgba(0, 0, 0, 0.02);
-  white-space: pre-wrap; /* zadržava nove linije */
+  background: rgba(255,255,255,0.03);
+  white-space: pre-wrap;
   line-height: 1.5;
+  color: rgba(255,255,255,0.88);
 }
 
 
 /* =========================================================
-   8) BADGE VARIJANTE (STATUS + PRIORITY)
+   8) BADGES (unified dark)
    ========================================================= */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 900;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.04);
+  color: rgba(255,255,255,0.86);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
 
 /* STATUS */
 .badge--status-new {
-  background: #eef6ff;
-  border-color: #cfe6ff;
-  color: #0b3a66;
+  background: rgba(37,99,235,0.18);
+  border-color: rgba(37,99,235,0.30);
+  color: rgba(219,234,254,0.95);
 }
 
 .badge--status-progress {
-  background: #fff7e6;
-  border-color: #ffe1a3;
-  color: #6b3d00;
+  background: rgba(245,158,11,0.16);
+  border-color: rgba(245,158,11,0.28);
+  color: rgba(254,243,199,0.95);
 }
 
 .badge--status-closed {
-  background: #f2f3f5;
-  border-color: #e1e3e6;
-  color: #333;
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.14);
+  color: rgba(255,255,255,0.82);
 }
 
 .badge--status-spam {
-  background: #ffecec;
-  border-color: #ffc9c9;
-  color: #7a0b0b;
+  background: rgba(239,68,68,0.16);
+  border-color: rgba(239,68,68,0.28);
+  color: rgba(254,226,226,0.95);
 }
 
 /* PRIORITY */
 .badge--prio-high {
-  background: #ffecec;
-  border-color: #ffc9c9;
-  color: #7a0b0b;
+  background: rgba(239,68,68,0.16);
+  border-color: rgba(239,68,68,0.28);
+  color: rgba(254,226,226,0.95);
 }
 
 .badge--prio-normal {
-  background: #eef6ff;
-  border-color: #cfe6ff;
-  color: #0b3a66;
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.14);
+  color: rgba(255,255,255,0.82);
 }
 
 .badge--prio-low {
-  background: #eef8f0;
-  border-color: #cfead8;
-  color: #1b5a2f;
+  background: rgba(34,197,94,0.14);
+  border-color: rgba(34,197,94,0.26);
+  color: rgba(209,250,229,0.95);
 }
 
-
-/* =========================================================
-   8B) AI CATEGORY BADGES
-   ========================================================= */
-
-/* Default / fallback */
+/* AI CATEGORY */
 .badge--ai-uncategorized {
-  background: #f2f3f5;
-  border-color: #e1e3e6;
-  color: #444;
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.14);
+  color: rgba(255,255,255,0.82);
 }
 
-/* PROIZVODI */
-.badge--ai-product_availability {
-  background: #eef6ff;
-  border-color: #cfe6ff;
-  color: #0b3a66;
-}
-
+.badge--ai-product_availability,
 .badge--ai-quote_request {
-  background: #e8f7ff;
-  border-color: #bfeaff;
-  color: #004f73;
+  background: rgba(37,99,235,0.16);
+  border-color: rgba(37,99,235,0.28);
+  color: rgba(219,234,254,0.95);
 }
 
-.badge--ai-bulk_discount {
-  background: #eaf8f0;
-  border-color: #cfead8;
-  color: #1b5a2f;
-}
-
-.badge--ai-product_recommendation {
-  background: #f0ecff;
-  border-color: #d8ceff;
-  color: #3b2c7a;
+.badge--ai-bulk_discount,
+.badge--ai-order_status {
+  background: rgba(34,197,94,0.14);
+  border-color: rgba(34,197,94,0.26);
+  color: rgba(209,250,229,0.95);
 }
 
 .badge--ai-technical_product_question {
-  background: #fff7e6;
-  border-color: #ffe1a3;
-  color: #6b3d00;
+  background: rgba(245,158,11,0.16);
+  border-color: rgba(245,158,11,0.28);
+  color: rgba(254,243,199,0.95);
 }
 
-/* NARUDŽBE */
-.badge--ai-order_problem {
-  background: #ffecec;
-  border-color: #ffc9c9;
-  color: #7a0b0b;
-}
-
-.badge--ai-order_status {
-  background: #eef8f0;
-  border-color: #cfead8;
-  color: #1b5a2f;
-}
-
-/* POST-PRODAJA */
-.badge--ai-complaint {
-  background: #ffecec;
-  border-color: #ffc9c9;
-  color: #7a0b0b;
-}
-
+.badge--ai-order_problem,
+.badge--ai-complaint,
 .badge--ai-return_request {
-  background: #fff0f0;
-  border-color: #ffd6d6;
-  color: #8a1f1f;
+  background: rgba(239,68,68,0.16);
+  border-color: rgba(239,68,68,0.28);
+  color: rgba(254,226,226,0.95);
 }
 
-/* ADMIN / OSTALO */
-.badge--ai-invoice_documentation {
-  background: #f5f5f5;
-  border-color: #e0e0e0;
-  color: #333;
-}
-
+.badge--ai-invoice_documentation,
 .badge--ai-general_inquiry {
-  background: #f2f3f5;
-  border-color: #e1e3e6;
-  color: #444;
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(255,255,255,0.14);
+  color: rgba(255,255,255,0.82);
 }
 
-/* RIZIČNO */
-.badge--ai-spam {
-  background: #2f2f2f;
-  border-color: #1f1f1f;
-  color: #fff;
-}
-
+.badge--ai-spam,
 .badge--ai-legal_sensitive {
-  background: #3a3a3a;
-  border-color: #1f1f1f;
-  color: #fff;
+  background: rgba(0,0,0,0.35);
+  border-color: rgba(255,255,255,0.10);
+  color: rgba(255,255,255,0.90);
 }
+
 
 /* =========================================================
-   Analytics module (clean enterprise UI)
+   9) ANALYTICS MODULE (ostaje enterprise dark)
+   - minimalno: uklopi da ne “reže” layout
    ========================================================= */
 
 .a-page {
   width: 100%;
+  min-height: 100vh;
+  background: transparent; /* sada app već ima dark bg */
+  color: rgba(255,255,255,0.92);
 }
 
 .a-container {
@@ -690,25 +596,13 @@ a {
   gap: 16px;
   padding: 16px 18px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
 }
 
-.a-title {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-}
+.a-title { font-size: 20px; font-weight: 700; letter-spacing: 0.2px; }
+.a-subtitle { margin-top: 4px; font-size: 12px; opacity: 0.8; }
 
-.a-subtitle {
-  margin-top: 4px;
-  font-size: 12px;
-  opacity: 0.8;
-}
-
-.a-bar__right {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
+.a-bar__right { display: flex; gap: 10px; align-items: center; }
 
 .a-seg {
   display: inline-flex;
@@ -727,9 +621,7 @@ a {
   opacity: 0.9;
 }
 
-.a-seg__btn:hover {
-  opacity: 1;
-}
+.a-seg__btn:hover { opacity: 1; }
 
 .a-seg__btn.is-active {
   background: rgba(255, 255, 255, 0.10);
@@ -746,24 +638,14 @@ a {
   font-size: 12px;
 }
 
-.a-btn:hover {
-  background: rgba(255, 255, 255, 0.10);
-}
+.a-btn:hover { background: rgba(255, 255, 255, 0.10); }
 
 .a-btn:disabled,
-.a-seg__btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.55;
-}
+.a-seg__btn:disabled { cursor: not-allowed; opacity: 0.55; }
 
-.a-btn--ghost {
-  background: transparent;
-}
+.a-btn--ghost { background: transparent; }
 
-.a-grid {
-  display: grid;
-  gap: 12px;
-}
+.a-grid { display: grid; gap: 12px; }
 
 .a-grid--kpi {
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -777,9 +659,7 @@ a {
   gap: 14px;
 }
 
-.a-grid--insights {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
+.a-grid--insights { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 
 .a-card {
   border: 1px solid rgba(255, 255, 255, 0.10);
@@ -788,67 +668,17 @@ a {
   padding: 14px;
 }
 
-.a-card__head {
-  margin-bottom: 10px;
-}
+.a-card__head { margin-bottom: 10px; }
+.a-card__head--row { display: flex; align-items: center; justify-content: space-between; }
+.a-card__title { font-size: 13px; font-weight: 700; letter-spacing: 0.2px; }
 
-.a-card__head--row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
+.a-kpi__label { font-size: 12px; opacity: 0.75; }
+.a-kpi__value { margin-top: 8px; font-size: 26px; font-weight: 800; letter-spacing: 0.2px; }
+.a-kpi__meta { margin-top: 6px; font-size: 12px; opacity: 0.75; min-height: 16px; }
+.a-kpi__meta--empty { opacity: 0; }
 
-.a-card__title {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-}
-
-.a-kpi__label {
-  font-size: 12px;
-  opacity: 0.75;
-}
-
-.a-kpi__value {
-  margin-top: 8px;
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: 0.2px;
-}
-
-.a-kpi__meta {
-  margin-top: 6px;
-  font-size: 12px;
-  opacity: 0.75;
-  min-height: 16px;
-}
-
-.a-kpi__meta--empty {
-  opacity: 0;
-}
-
-.a-sectionTitle {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.3px;
-  opacity: 0.9;
-  margin: 2px 0 8px;
-}
-
-.a-muted {
-  font-size: 12px;
-  opacity: 0.75;
-}
-
-.a-list {
-  margin: 0;
-  padding-left: 18px;
-}
-
-.a-list li {
-  margin: 6px 0;
-  line-height: 1.35;
-}
+.a-sectionTitle { font-size: 12px; font-weight: 800; letter-spacing: 0.3px; opacity: 0.9; margin: 2px 0 8px; }
+.a-muted { font-size: 12px; opacity: 0.75; }
 
 .a-tableWrap {
   overflow: auto;
@@ -862,380 +692,15 @@ a {
   font-size: 12px;
 }
 
-.a-table th,
-.a-table td {
+.a-table th, .a-table td {
   padding: 10px 10px;
   text-align: left;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   white-space: nowrap;
 }
 
-.a-table thead th {
-  font-weight: 800;
-  opacity: 0.9;
-}
+.a-table thead th { font-weight: 800; opacity: 0.9; }
 
-.a-stack {
-  display: grid;
-  gap: 10px;
-}
-
-.a-skel {
-  height: 12px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.a-skel--short {
-  width: 60%;
-}
-
-.a-skel--lg {
-  height: 28px;
-  margin-top: 8px;
-  width: 72%;
-}
-
-.a-error {
-  border-color: rgba(255, 120, 120, 0.25);
-  background: rgba(255, 120, 120, 0.06);
-  margin-bottom: 12px;
-}
-
-.a-error__title {
-  font-weight: 800;
-  margin-bottom: 6px;
-}
-
-.a-error__msg {
-  font-size: 12px;
-  opacity: 0.9;
-  margin-bottom: 10px;
-}
-
-.a-footer {
-  margin-top: 14px;
-}
-
-/* Responsive */
-@media (max-width: 1200px) {
-  .a-grid--kpi {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 980px) {
-  .a-grid--kpi {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .a-grid--main {
-    grid-template-columns: 1fr;
-  }
-  .a-grid--insights {
-    grid-template-columns: 1fr;
-  }
-}
-
-
-.a-kpi__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.a-delta {
-  display: inline-flex;
-  align-items: baseline;
-  gap: 6px;
-  padding: 6px 8px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
-  font-size: 11px;
-  opacity: 0.9;
-}
-
-.a-delta__val {
-  font-weight: 800;
-  letter-spacing: 0.2px;
-}
-
-.a-delta__lbl {
-  opacity: 0.75;
-}
-
-.a-delta--na { opacity: 0.6; }
-
-.a-list--insights {
-  padding-left: 0;
-  list-style: none;
-  margin: 0;
-}
-
-.a-insItem {
-  padding: 10px 10px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.03);
-  margin-bottom: 10px;
-}
-
-.a-insTitle {
-  font-weight: 800;
-  font-size: 12px;
-  letter-spacing: 0.2px;
-}
-
-.a-insDetail {
-  margin-top: 6px;
-  font-size: 12px;
-  opacity: 0.85;
-  line-height: 1.35;
-}
-
-.a-insMetric {
-  margin-top: 8px;
-  font-size: 11px;
-  opacity: 0.75;
-}
-
-.a-signalList {
-  display: grid;
-  gap: 10px;
-}
-
-.a-signal {
-  padding: 10px;
-  border-radius: 12px;
-  border: 1px solid rgba(255,255,255,0.08);
-  background: rgba(255,255,255,0.03);
-}
-
-.a-signal__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 6px;
-}
-
-.a-signal__type {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.2px;
-  opacity: 0.95;
-}
-
-.a-signal__pill {
-  font-size: 11px;
-  padding: 4px 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.14);
-  background: rgba(255,255,255,0.05);
-  opacity: 0.9;
-}
-
-.a-signal__reason {
-  font-size: 12px;
-  opacity: 0.85;
-  line-height: 1.35;
-}
-
-.a-breakGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.a-miniCard {
-  border: 1px solid rgba(255,255,255,0.08);
-  background: rgba(255,255,255,0.03);
-  border-radius: 12px;
-  padding: 10px;
-}
-
-.a-miniCard__title {
-  font-size: 12px;
-  font-weight: 800;
-  margin-bottom: 8px;
-  opacity: 0.95;
-}
-
-.a-miniList {
-  display: grid;
-  gap: 6px;
-}
-
-.a-miniRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  font-size: 12px;
-  opacity: 0.9;
-}
-
-.a-miniKey {
-  opacity: 0.9;
-}
-
-.a-miniVal {
-  opacity: 0.75;
-}
-
-@media (max-width: 980px) {
-  .a-breakGrid {
-    grid-template-columns: 1fr;
-  }
-}
-
-.a-table--sticky thead th {
-  position: sticky;
-  top: 0;
-  background: rgba(20, 20, 22, 0.92);
-  backdrop-filter: blur(6px);
-  z-index: 1;
-}
-
-.a-td--num {
-  text-align: right;
-}
-
-.a-tr--total td {
-  font-weight: 800;
-  opacity: 0.95;
-  background: rgba(255, 255, 255, 0.03);
-}
-
-.a-barCell {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 160px;
-}
-
-.a-barCell__track {
-  position: relative;
-  height: 10px;
-  flex: 1;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.12);
-  background: rgba(255,255,255,0.04);
-  overflow: hidden;
-}
-
-.a-barCell__fill {
-  height: 100%;
-  background: rgba(255,255,255,0.22);
-  border-right: 1px solid rgba(255,255,255,0.10);
-}
-
-.a-barCell__val {
-  width: 44px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  opacity: 0.9;
-}
-
-.a-page {
-  min-height: 100vh;
-  background: #0f1115;
-  color: rgba(255,255,255,0.92);
-}
-
-.a-bar {
-  background: rgba(255, 255, 255, 0.02);
-}
-
-
-.a-page a { color: inherit; }
-
-
-/* Compare switch */
-.a-switch {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  cursor: pointer;
-  user-select: none;
-  opacity: 0.95;
-}
-
-.a-switch input {
-  display: none;
-}
-
-.a-switch__ui {
-  width: 34px;
-  height: 20px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.14);
-  background: rgba(255,255,255,0.06);
-  position: relative;
-}
-
-.a-switch__ui::after {
-  content: "";
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 16px;
-  height: 16px;
-  border-radius: 999px;
-  background: rgba(255,255,255,0.65);
-  transition: transform 160ms ease;
-}
-
-.a-switch input:checked + .a-switch__ui::after {
-  transform: translateX(14px);
-}
-
-.a-switch__txt {
-  font-size: 12px;
-  opacity: 0.85;
-}
-
-/* KPI intelligence */
-.a-kpi__metaRow{
-  margin-top: 6px;
-  display:flex;
-  align-items:center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.a-delta__arr{
-  margin-right: 6px;
-  opacity: 0.9;
-}
-
-.a-delta--pos { border-color: rgba(120, 255, 160, 0.20); }
-.a-delta--neg { border-color: rgba(255, 120, 120, 0.22); }
-.a-delta--zero { opacity: 0.85; }
-
-.a-sigBadge{
-  font-size: 11px;
-  padding: 5px 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.14);
-  background: rgba(255,255,255,0.05);
-  opacity: 0.9;
-  white-space: nowrap;
-}
-
-/* Trends head */
-.a-trendsHeadRight{
-  display:flex;
-  align-items:center;
-  gap: 10px;
-}
-
-.a-spark{
-  opacity: 0.9;
-}
-
-/* Table sticky + num align */
 .a-table--sticky thead th {
   position: sticky;
   top: 0;
@@ -1252,56 +717,16 @@ a {
   background: rgba(255, 255, 255, 0.03);
 }
 
-.a-prev{
-  font-weight: 600;
-  opacity: 0.55;
-  margin-left: 6px;
+@media (max-width: 1200px) {
+  .a-grid--kpi { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 980px) {
+  .a-grid--kpi { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .a-grid--main { grid-template-columns: 1fr; }
+  .a-grid--insights { grid-template-columns: 1fr; }
 }
 
-/* Mini bars */
-.a-barCell {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-width: 170px;
-}
-
-.a-barCell__track {
-  position: relative;
-  height: 10px;
-  flex: 1;
-  border-radius: 999px;
-  border: 1px solid rgba(255,255,255,0.12);
-  background: rgba(255,255,255,0.04);
-  overflow: hidden;
-}
-
-.a-barCell__fill {
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  background: rgba(255,255,255,0.22);
-}
-
-.a-barCell__fill2 {
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  background: rgba(255,255,255,0.36);
-}
-
-.a-barCell__ghost{
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  background: rgba(255,255,255,0.10);
-}
-
-.a-barCell__val {
-  width: 44px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  opacity: 0.9;
-}
-
-/* Sticky right column (signals/breakdown/insights) */
+/* sticky right column */
 .a-rightCol {
   position: sticky;
   top: 14px;

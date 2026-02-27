@@ -14,20 +14,19 @@ export default function App() {
         {/* Redirect / -> /emails */}
         <Route path="/" element={<Navigate to="/emails" replace />} />
 
-        {/*
-          Layout route:
-          - AppShell se rendera jednom
-          - Child rute se renderaju unutar <Outlet /> u AppShell-u
-        */}
+        {/* Layout route (AppShell wrapper) */}
         <Route element={<AppShell />}>
-          {/* RELATIVNE putanje unutar layout routea */}
+          {/* Inbox */}
           <Route path="emails" element={<InboxPage />} />
           <Route path="emails/:id" element={<EmailDetailPage />} />
 
           {/* Marketing */}
           <Route path="marketing" element={<MarketingPage />} />
+
+          {/* Analytics (SADA UNUTAR AppShell-a) */}
+          <Route path="analytics" element={<AnalyticsPage />} />
         </Route>
-        <Route path="/analytics" element={<AnalyticsPage />} />
+
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/emails" replace />} />
       </Routes>
