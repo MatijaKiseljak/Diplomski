@@ -162,7 +162,8 @@ export default function MarketingPage() {
   }
 
   return (
-    <div style={{ padding: 16 }}>
+    <div className="m-page">
+      {/* Header */}
       <div
         style={{
           display: "flex",
@@ -192,18 +193,8 @@ export default function MarketingPage() {
         </div>
       </div>
 
-      {error ? (
-        <div
-          style={{
-            marginTop: 12,
-            padding: 12,
-            border: "1px solid #ffb3b3",
-            background: "#ffecec",
-          }}
-        >
-          {error}
-        </div>
-      ) : null}
+      {/* Error */}
+      {error ? <div className="m-error">{error}</div> : null}
 
       <div
         style={{
@@ -214,7 +205,7 @@ export default function MarketingPage() {
         }}
       >
         {/* Form */}
-        <div style={{ border: "1px solid #ddd", borderRadius: 10, padding: 12 }}>
+        <div className="m-card">
           <h3 style={{ marginTop: 0 }}>Generate</h3>
 
           <label style={{ display: "block", marginTop: 10 }}>Type</label>
@@ -247,13 +238,16 @@ export default function MarketingPage() {
             Title (optional)
           </label>
           <input
+            type="text"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             style={{ width: "100%" }}
           />
 
+
           <label style={{ display: "block", marginTop: 10 }}>Language</label>
           <input
+            type="text"
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
             style={{ width: "100%" }}
@@ -291,7 +285,9 @@ export default function MarketingPage() {
               className="btn"
               onClick={onGenerateFromSuggestion}
               disabled={
-                loadingGenerate || !suggestionsRecord || selectedSuggestionIndex === null
+                loadingGenerate ||
+                !suggestionsRecord ||
+                selectedSuggestionIndex === null
               }
             >
               Generate from suggestion
@@ -301,16 +297,12 @@ export default function MarketingPage() {
 
         {/* Suggestions + Output */}
         <div style={{ display: "grid", gridTemplateRows: "auto 1fr", gap: 16 }}>
-          <div
-            ref={suggestionsRef}
-            style={{ border: "1px solid #ddd", borderRadius: 10, padding: 12 }}
-          >
+          {/* Suggestions */}
+          <div ref={suggestionsRef} className="m-card">
             <h3 style={{ marginTop: 0 }}>Suggestions</h3>
 
             {!suggestionsRecord ? (
-              <div style={{ opacity: 0.7 }}>
-                Klikni “Suggest” za generiranje ideja.
-              </div>
+              <div style={{ opacity: 0.7 }}>Klikni “Suggest” za generiranje ideja.</div>
             ) : suggestions.length === 0 ? (
               <div style={{ opacity: 0.7 }}>Nema suggestions u responseu.</div>
             ) : (
@@ -321,23 +313,16 @@ export default function MarketingPage() {
                     <div
                       key={idx}
                       onClick={() => setSelectedSuggestionIndex(idx)}
-                      style={{
-                        border: "1px solid #ccc",
-                        borderRadius: 10,
-                        padding: 10,
-                        cursor: "pointer",
-                        background: active ? "#f5f7ff" : "white",
-                      }}
+                      className={`m-suggestion ${active ? "is-active" : ""}`}
                     >
-                      <div style={{ fontWeight: 700 }}>{s.title}</div>
-                      <div style={{ marginTop: 6, opacity: 0.85 }}>
-                        {s.reason}
-                      </div>
-                      <div style={{ marginTop: 6 }}>
-                        <span style={{ fontWeight: 600 }}>Offer:</span> {s.offer}
+                      <div className="m-suggestion__title">{s.title}</div>
+                      <div className="m-suggestion__reason">{s.reason}</div>
+                      <div className="m-suggestion__line">
+                        <span className="m-suggestion__label">Offer:</span>{" "}
+                        {s.offer}
                       </div>
                       {Array.isArray(s.channels) && s.channels.length ? (
-                        <div style={{ marginTop: 6, opacity: 0.85 }}>
+                        <div className="m-suggestion__channels">
                           Channels: {s.channels.join(", ")}
                         </div>
                       ) : null}
@@ -348,7 +333,8 @@ export default function MarketingPage() {
             )}
           </div>
 
-          <div style={{ border: "1px solid #ddd", borderRadius: 10, padding: 12 }}>
+          {/* Generated content */}
+          <div className="m-card">
             <div
               style={{
                 display: "flex",
@@ -369,7 +355,9 @@ export default function MarketingPage() {
                 <button
                   className="btn"
                   onClick={onApprove}
-                  disabled={!generatedRecord?.id || generatedRecord?.status === "approved"}
+                  disabled={
+                    !generatedRecord?.id || generatedRecord?.status === "approved"
+                  }
                 >
                   Approve
                 </button>
@@ -384,14 +372,13 @@ export default function MarketingPage() {
               <div style={{ marginTop: 10 }}>
                 <div style={{ opacity: 0.8, marginBottom: 8 }}>
                   #{generatedRecord.id} • {generatedRecord.type} •{" "}
-                  {generatedRecord.tone} • status:{" "}
-                  <b>{generatedRecord.status}</b>
+                  {generatedRecord.tone} • status: <b>{generatedRecord.status}</b>
                 </div>
                 <textarea
+                  className="m-output"
                   readOnly
                   value={generatedRecord.generated_text || ""}
                   rows={14}
-                  style={{ width: "100%" }}
                 />
               </div>
             )}
@@ -400,24 +387,14 @@ export default function MarketingPage() {
       </div>
 
       {/* History */}
-      <div style={{ marginTop: 16, border: "1px solid #ddd", borderRadius: 10, padding: 12 }}>
+      <div className="m-card" style={{ marginTop: 16 }}>
         <h3 style={{ marginTop: 0 }}>History</h3>
         {history.length === 0 ? (
           <div style={{ opacity: 0.7 }}>Nema zapisa.</div>
         ) : (
           <div style={{ display: "grid", gap: 8 }}>
             {history.slice(0, 10).map((x) => (
-              <div
-                key={x.id}
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  gap: 12,
-                  border: "1px solid #eee",
-                  borderRadius: 10,
-                  padding: 10,
-                }}
-              >
+              <div key={x.id} className="m-historyItem">
                 <div style={{ minWidth: 0 }}>
                   <div
                     style={{

@@ -45,11 +45,11 @@
 html, body, #root { height: 100%; }
 
 :root {
-  /* Core dark palette */
-  --bg: #0b1220;          /* app background */
-  --panel: #0f172a;       /* main panel */
-  --card: #111c33;        /* cards / rows */
-  --card2: #0f1a30;       /* subtle alt surface */
+  --bg: #0e1117;
+  --panel: #151a23;
+  --card: #1a202b;
+  --card2: #131821;
+
   --border: rgba(255,255,255,0.08);
   --border2: rgba(255,255,255,0.12);
 
@@ -59,21 +59,30 @@ html, body, #root { height: 100%; }
 
   --hover: rgba(255,255,255,0.06);
 
-  /* Accent */
-  --accent: #2563eb;
-  --accent2: rgba(37,99,235,0.25);
+  --accent: #5b8cff;
+  --accent2: rgba(91,140,255,0.20);
 
-  /* Inputs */
-  --input-bg: rgba(255,255,255,0.04);
+  --input-bg: rgba(255,255,255,0.05);
   --input-border: rgba(255,255,255,0.12);
 }
 
 body {
   margin: 0;
-  display: block;
   font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
   color: var(--text);
-  background: var(--bg);
+
+  background:
+    radial-gradient(
+      circle at 20% 10%,
+      rgba(91,140,255,0.08),
+      transparent 40%
+    ),
+    linear-gradient(
+      180deg,
+      #0e1117 0%,
+      #121620 50%,
+      #0c0f14 100%
+    );
 }
 
 a {
@@ -97,7 +106,7 @@ a {
 .sidebar {
   padding: 18px 16px;
   border-right: 1px solid var(--border);
-  background: #0a1020;
+  background: #0c0f14;
 }
 
 /* Main content */
@@ -731,4 +740,632 @@ a {
   position: sticky;
   top: 14px;
   align-self: start;
+}
+
+/* =========================================================
+   FIX 1: Marketing form elements (select/input/textarea) - dark
+   ========================================================= */
+
+/* Ovo hvata većinu form kontrola u marketingu bez obzira na className */
+main select,
+main input[type="text"],
+main input[type="number"],
+main input[type="email"],
+main textarea {
+  background: rgba(255,255,255,0.05) !important;
+  color: rgba(255,255,255,0.92) !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  border-radius: 10px;
+  outline: none;
+}
+
+main textarea {
+  min-height: 110px;
+}
+
+main select:focus,
+main input:focus,
+main textarea:focus {
+  border-color: rgba(37,99,235,0.55) !important;
+  box-shadow: 0 0 0 3px rgba(37,99,235,0.18);
+}
+
+/* Fix za option listu (na nekim browserima zna biti bijela) */
+main select option {
+  background: #0b1220;
+  color: rgba(255,255,255,0.92);
+}
+
+/* =========================================================
+   FIX 2: Analytics page should NOT fight AppShell layout
+   ========================================================= */
+
+.a-page {
+  min-height: auto !important;     /* više ne full screen unutar mainContent */
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.a-container {
+  padding: 0 !important;           /* AppShell već daje padding */
+  max-width: 1480px;
+  margin: 0;
+}
+
+.a-bar {
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+
+
+/* =========================================================
+   FIX 3: AI Insights cards typography (too big / ugly spacing)
+   ========================================================= */
+
+.a-insItem,
+.a-miniCard,
+.a-card {
+  line-height: 1.35;
+}
+
+.a-insDetail,
+.a-signal__reason,
+.a-muted,
+.a-table {
+  font-size: 12px;
+}
+
+.a-insTitle,
+.a-miniCard__title,
+.a-card__title {
+  font-size: 13px;
+}
+
+/* =========================================================
+   FIX: Marketing Suggestions + Generated content (white boxes)
+   ========================================================= */
+
+/* Ako su suggestions kartice/boxevi obični divovi */
+main .suggestions,
+main .suggestions * {
+  color: rgba(255,255,255,0.92);
+}
+
+/* Općenito: svi “panel” boxevi u mainu neka budu dark */
+main .panel,
+main .box,
+main .card,
+main .section,
+main .contentBox {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 14px;
+}
+
+/* Najvažnije: bilo koji element u marketingu koji je ostao bijel */
+main [style*="background: #fff"],
+main [style*="background:#fff"],
+main [style*="background: white"],
+main [style*="background:white"] {
+  background: rgba(255,255,255,0.03) !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  color: rgba(255,255,255,0.92) !important;
+}
+
+/* Ako su suggestion stavke buttoni */
+main button {
+  background: rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.92);
+  border: 1px solid rgba(255,255,255,0.14);
+  border-radius: 12px;
+}
+
+main button:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: rgba(255,255,255,0.18);
+}
+
+/* Generated content area (ako je textarea ili pre) */
+main pre,
+main code {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 12px;
+  color: rgba(255,255,255,0.88);
+}
+
+/* Readonly textarea zna ostati bijel u nekim stilovima */
+main textarea[readonly] {
+  background: rgba(255,255,255,0.03) !important;
+  color: rgba(255,255,255,0.92) !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+}
+
+/* =========================================================
+   FIX: Marketing suggestion cards focus/active/selected state
+   (white background on click)
+   ========================================================= */
+
+/* 1) Globalno: makni “white highlight” na klik/focus za elemente u mainu */
+main *:focus {
+  outline: none;
+}
+
+/* 2) Daj standardni focus ring (dark-friendly) */
+main *:focus-visible {
+  outline: 2px solid rgba(37, 99, 235, 0.65);
+  outline-offset: 2px;
+}
+
+/* 3) Suggestion kartice: najčešće su button/div s borderom.
+      Ovo sprječava da klik prebaci na bijelo. */
+main .suggestion,
+main .suggestionItem,
+main .suggestionCard,
+main .suggestionBox,
+main .suggestions button,
+main .suggestions [role="button"],
+main .suggestions [tabindex] {
+  background: rgba(255,255,255,0.03) !important;
+  color: rgba(255,255,255,0.92) !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+}
+
+/* 4) Kad klikneš (active) ili dobije fokus */
+main .suggestion:active,
+main .suggestionItem:active,
+main .suggestionCard:active,
+main .suggestionBox:active,
+main .suggestions button:active,
+main .suggestions [role="button"]:active,
+main .suggestions [tabindex]:active,
+main .suggestion:focus,
+main .suggestionItem:focus,
+main .suggestionCard:focus,
+main .suggestionBox:focus,
+main .suggestions button:focus,
+main .suggestions [role="button"]:focus,
+main .suggestions [tabindex]:focus {
+  background: rgba(37, 99, 235, 0.16) !important;
+  border-color: rgba(37, 99, 235, 0.35) !important;
+  color: rgba(255,255,255,0.95) !important;
+}
+
+/* 5) Ako koristiš class .active / .selected za odabrani suggestion */
+main .active,
+main .selected,
+main .is-active,
+main .is-selected {
+  background: rgba(37, 99, 235, 0.16) !important;
+  border-color: rgba(37, 99, 235, 0.35) !important;
+  color: rgba(255,255,255,0.95) !important;
+}
+
+/* 6) Ako je unutra neki <p>/<span> koji ostane bijel */
+main .active *,
+main .selected *,
+main .is-active *,
+main .is-selected * {
+  color: rgba(255,255,255,0.95) !important;
+}
+
+/* =========================================================
+   Marketing page - clean dark styling (removes inline whites)
+   ========================================================= */
+
+.m-page {
+  padding: 16px;
+}
+
+.m-card {
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.03);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.m-error {
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid rgba(239,68,68,0.35);
+  background: rgba(239,68,68,0.10);
+  color: rgba(254,226,226,0.95);
+  border-radius: 12px;
+}
+
+.m-suggestion {
+  border: 1px solid rgba(255,255,255,0.10);
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+  padding: 12px;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+
+.m-suggestion:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.14);
+}
+
+.m-suggestion.is-active {
+  background: rgba(37,99,235,0.16);
+  border-color: rgba(37,99,235,0.35);
+}
+
+.m-suggestion__title {
+  font-weight: 800;
+  color: rgba(255,255,255,0.95);
+}
+
+.m-suggestion__reason {
+  margin-top: 6px;
+  opacity: 0.85;
+}
+
+.m-suggestion__line {
+  margin-top: 6px;
+}
+
+.m-suggestion__label {
+  font-weight: 800;
+}
+
+.m-suggestion__channels {
+  margin-top: 6px;
+  opacity: 0.80;
+}
+
+.m-output {
+  width: 100%;
+  background: rgba(255,255,255,0.03);
+  color: rgba(255,255,255,0.92);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 12px;
+  padding: 12px;
+  line-height: 1.5;
+}
+
+.m-historyItem {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+/* =========================================================
+   Analytics — layout fixes (fill width, reduce empty space)
+   ========================================================= */
+
+/* container neka koristi širinu main contenta */
+.mainContent .a-container{
+  max-width: none !important;
+  width: 100% !important;
+}
+
+/* glavni grid neka bude uravnoteženiji */
+.mainContent .a-grid--main{
+  grid-template-columns: 1.6fr 1fr !important;
+  gap: 16px !important;
+}
+
+/* KPI row da bude fleksibilniji (6 kartica zna biti stisnuto) */
+@media (min-width: 1200px){
+  .mainContent .a-grid--kpi{
+    grid-template-columns: repeat(6, minmax(160px, 1fr)) !important;
+  }
+}
+@media (max-width: 1200px){
+  .mainContent .a-grid--kpi{
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* =========================================================
+   Analytics — Breakdown readable (key/value rows)
+   ========================================================= */
+
+.mainContent .a-breakGrid{
+  grid-template-columns: 1fr !important; /* u desnoj koloni bolje 1/1/1 vertikalno */
+}
+
+.mainContent .a-miniCard{
+  padding: 12px !important;
+}
+
+.mainContent .a-miniCard__title{
+  margin-bottom: 10px !important;
+}
+
+.mainContent .a-miniRow{
+  padding: 6px 0 !important;
+  border-top: 1px solid rgba(255,255,255,0.07);
+}
+.mainContent .a-miniRow:first-child{
+  border-top: none;
+}
+
+/* broj desno neka bude čitljiv */
+.mainContent .a-miniVal{
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85 !important;
+}
+
+/* =========================================================
+   Analytics — AI insights cards (no skyscrapers)
+   ========================================================= */
+
+.mainContent .a-grid--insights{
+  grid-template-columns: 1fr !important;   /* u desnoj koloni: jedna ispod druge */
+  gap: 12px !important;
+}
+
+.mainContent .a-insItem{
+  max-height: 220px;       /* spriječi da kartica ode u nebo */
+  overflow: auto;
+}
+
+.mainContent .a-insDetail{
+  line-height: 1.35 !important;
+}
+
+/* list bullets manji i uredniji */
+.mainContent .a-list--insights{
+  display: grid;
+  gap: 10px;
+}
+.mainContent .a-list--insights li{
+  margin: 0 !important;
+}
+
+/* =========================================================
+   Analytics — make right column feel like sidebar widgets
+   ========================================================= */
+
+.mainContent .a-rightCol{
+  position: sticky;
+  top: 16px;
+  align-self: start;
+}
+
+@media (max-width: 980px){
+  .mainContent .a-rightCol{ position: static; }
+  .mainContent .a-grid--main{ grid-template-columns: 1fr !important; }
+  .mainContent .a-grid--insights{ grid-template-columns: 1fr !important; }
+}
+
+.a-miniRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 10px;
+  padding: 6px 0;
+}
+
+.a-miniKey{
+  opacity: 0.92;
+}
+
+.a-miniCount{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+  font-size: 11px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.9;
+}
+
+.a-miniCard__title{
+  margin-bottom: 10px;
+  opacity: 0.9;
+}
+
+.a-miniList{
+  display: grid;
+  gap: 2px;
+}
+
+/* ===== Signals (improved) ===== */
+
+.a-signalList2 {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.a-signalItem {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  padding: 12px 12px;
+}
+
+.a-signalItem__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.a-signalItem__type {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  opacity: 0.95;
+}
+
+.a-signalItem__reason {
+  font-size: 12px;
+  opacity: 0.85;
+  line-height: 1.4;
+}
+
+/* Severity pill */
+.a-sev {
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  opacity: 0.95;
+  white-space: nowrap;
+}
+
+/* Subtle dark-friendly accents (severity = intensity, not alarm) */
+.a-sev.is-high {
+  border-color: rgba(120, 160, 255, 0.40);
+  background: rgba(120, 160, 255, 0.12);
+}
+
+.a-sev.is-med {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.a-sev.is-low {
+  border-color: rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.a-signalItem {
+  position: relative;
+  padding-left: 14px;
+}
+
+.a-signalItem::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  bottom: 10px;
+  width: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.a-signalItem.is-high::before { background: rgba(120, 160, 255, 0.75); }
+.a-signalItem.is-med::before  { background: rgba(180, 190, 255, 0.45); }
+.a-signalItem.is-low::before  { background: rgba(255, 255, 255, 0.18); }
+
+/* ===== Signals polish ===== */
+.a-signalList2 { gap: 10px; }
+
+.a-signalItem{
+  position: relative;
+  padding: 12px 14px 12px 16px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+}
+
+.a-signalItem::before{
+  content:"";
+  position:absolute;
+  left:0;
+  top:10px;
+  bottom:10px;
+  width:3px;
+  border-radius:3px;
+  background: rgba(255,255,255,0.10);
+}
+
+.a-signalItem.is-high::before { background: rgba(120,160,255,0.75); }
+.a-signalItem.is-med::before  { background: rgba(255,255,255,0.28); }
+.a-signalItem.is-low::before  { background: rgba(255,255,255,0.16); }
+
+.a-sev{
+  font-size: 11px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.05);
+  opacity: 0.95;
+  white-space: nowrap;
+}
+
+.a-sev.is-high{
+  border-color: rgba(120,160,255,0.40);
+  background: rgba(120,160,255,0.12);
+}
+.a-sev.is-med{
+  border-color: rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.07);
+}
+.a-sev.is-low{
+  border-color: rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.04);
+}
+
+/* ===== Breakdown polish (denser rows) ===== */
+.a-miniCard{
+  padding: 10px;
+}
+
+.a-miniRow{
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.a-miniRow:last-child{ border-bottom: 0; }
+
+.a-miniKey{
+  opacity: 0.95;
+}
+.a-miniVal{
+  opacity: 0.85;
+}
+
+/* ===== AI Insights (improved) ===== */
+
+.a-insList{
+  display: grid;
+  gap: 10px;
+}
+
+.a-insRow{
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  border-radius: 12px;
+  padding: 10px 10px;
+}
+
+.a-insRow__top{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.a-insRow__title{
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  opacity: 0.95;
+}
+
+.a-insRow__detail{
+  margin-top: 6px;
+  font-size: 12px;
+  opacity: 0.82;
+  line-height: 1.35;
+}
+
+.a-insMeta{
+  font-size: 11px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.05);
+  opacity: 0.9;
+  white-space: nowrap;
 }

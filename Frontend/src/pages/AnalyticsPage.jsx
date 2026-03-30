@@ -1,5 +1,4 @@
 // src/pages/AnalyticsPage.jsx
-
 import { useEffect, useMemo, useRef, useState } from "react";
 import "../App.css";
 
@@ -40,9 +39,8 @@ function computeDelta(deltaFormat, current, prev) {
   if (Number.isNaN(c) || Number.isNaN(p)) return null;
 
   if (deltaFormat === "pct_points") {
-    // postotni bodovi, npr. 50.0 - 42.5 = +7.5 pp
     const d = c - p;
-    return Math.round(d * 10) / 10;
+    return Math.round(d * 10) / 10; // 1 decimala
   }
   return c - p;
 }
@@ -68,20 +66,18 @@ export default function AnalyticsPage() {
 
   const abortRef = useRef(null);
 
-  // --- Payload mapping (po tvojoj stvarnoj strukturi)
+  // Payload mapping
   const snapshotSummary = data?.snapshot?.summary || {};
   const snapshotDelta = snapshotSummary?.delta || {};
   const snapshotWindow = snapshotSummary?.window || {};
   const signals = data?.snapshot?.signals || [];
   const breakdown = snapshotSummary?.marketing?.breakdown || null;
 
-  // KPI canonical source: snapshot.summary.marketing
+  // KPI source
   const summaryMarketing = snapshotSummary?.marketing || {};
 
-  // Trends source: trends.marketing.points
+  // Trends source
   const points = data?.trends?.marketing?.points || [];
-
-  // Previous totals source: trends.marketing.totals_prev (za abs delta)
   const totalsPrev = data?.trends?.marketing?.totals_prev || null;
 
   // Signal -> KPI mapping (badge na karticama)
@@ -154,14 +150,15 @@ export default function AnalyticsPage() {
       const cur = summaryMarketing?.[k.key];
       const prev = totalsPrev ? totalsPrev?.[k.key] : null;
 
-      const deltaAbs = totalsPrev ? computeDelta(k.deltaFormat, cur, prev) : null;
+      // Ako je compare OFF, ne prikazuj prev/delta/pct
+      const allowCompare = Boolean(compare && totalsPrev);
 
-      // Meta: "Prev: X · +Y%" (ako postoji pct change u snapshot.delta)
+      const deltaAbs = allowCompare ? computeDelta(k.deltaFormat, cur, prev) : null;
+
       const metaParts = [];
+      if (allowCompare) metaParts.push(`Prev: ${fmtValue(k.format, prev)}`);
 
-      if (totalsPrev) metaParts.push(`Prev: ${fmtValue(k.format, prev)}`);
-
-      if (k.pctKey) {
+      if (allowCompare && k.pctKey) {
         const pct = fmtSignedPct(snapshotDelta?.[k.pctKey]);
         if (pct) metaParts.push(pct);
       }
@@ -180,7 +177,7 @@ export default function AnalyticsPage() {
         deltaLabel,
       };
     });
-  }, [summaryMarketing, totalsPrev, snapshotDelta]);
+  }, [summaryMarketing, totalsPrev, snapshotDelta, compare]);
 
   const insight = data?.insight || null;
 
@@ -216,7 +213,7 @@ export default function AnalyticsPage() {
               label={k.label}
               value={k.value}
               meta={k.meta}
-              delta={typeof k.delta === "number" ? k.delta : null}
+              delta={compare ? (typeof k.delta === "number" ? k.delta : null) : null}
               deltaLabel={k.deltaLabel}
               loading={loading}
               compare={compare}
@@ -226,16 +223,16 @@ export default function AnalyticsPage() {
         </div>
 
         <div className="a-grid a-grid--main">
-          {/* Left column: Trends */}
+          {/* Left: Trends */}
           <TrendsTable
             trends={points}
             bucket={bucket}
             loading={loading}
             compare={compare}
-            totalsPrev={totalsPrev}
+            totalsPrev={compare ? totalsPrev : null}
           />
 
-          {/* Right column: Signals + Breakdown + AI Insights */}
+          {/* Right: Signals + Breakdown + AI Insights */}
           <div className="a-rightCol">
             <div className="a-stack">
               <SignalsPanel signals={signals} loading={loading} />
@@ -244,13 +241,21 @@ export default function AnalyticsPage() {
               <div className="a-sectionTitle">AI Insights</div>
 
               <div className="a-grid a-grid--insights">
-                <InsightBlock title="Insights" loading={loading || insightLoading} items={insight?.content?.insights || []} />
+                <InsightBlock
+                  title="Insights"
+                  loading={loading || insightLoading}
+                  items={insight?.content?.insights || []}
+                />
                 <InsightBlock
                   title="Recommendations"
                   loading={loading || insightLoading}
                   items={insight?.content?.recommendations || []}
                 />
-                <InsightBlock title="Risks" loading={loading || insightLoading} items={insight?.content?.risks || []} />
+                <InsightBlock
+                  title="Risks"
+                  loading={loading || insightLoading}
+                  items={insight?.content?.risks || []}
+                />
               </div>
             </div>
           </div>

@@ -47,7 +47,7 @@ export default function AppShell() {
     <div className="appShell">
       {/* Sidebar (lijeva kolona) */}
       <aside className="sidebar">
-        <div className="sidebarTitle">AI Mail Assistant</div>
+        <div className="sidebarTitle">AI Assistant</div>
 
         <nav className="sidebarNav">
           {/* INBOX */}
